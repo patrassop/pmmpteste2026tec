@@ -1,0 +1,2974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prefeitura Municipal de Miguel Pereira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- VLibras -->
+  <link rel="stylesheet" href="https://cdn.govlibras.com/widget/2.0.0/govlibras.css">
+  <script src="https://cdn.govlibras.com/widget/2.0.0/govlibras.js"></script>
+
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-dark: #001f3f;
+      --primary-light: #004080;
+      --primary-lighter: #0055a5;
+      --accent-start: #FF6600;
+      --accent-end: #FF8C00;
+      --accent-light: #ff9900;
+      --green-start: #1B5E20;
+      --green-end: #388E3C;
+      --light: #ffffff;
+      --light-gray: #f8f9fa;
+      --gray: #555;
+      --dark: #222;
+      --gradient-primary: linear-gradient(135deg, #001f3f 0%, #002b5c 30%, #003366 50%, #004080 70%, #001f3f 100%);
+      --gradient-accent: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+      --gradient-blue-light: linear-gradient(135deg, #e8f0fe, #d0e8ff);
+      --font-size-base: 100%;
+      --contrast-mode: normal;
+      --header-height: 280px;
+      --header-collapsed-height: 100px;
+    }
+
+    /* MODOS DE ACESSIBILIDADE */
+    .high-contrast {
+      --primary: #000000;
+      --primary-dark: #000000;
+      --primary-light: #333333;
+      --accent-start: #FFFF00;
+      --accent-end: #FFAA00;
+      --light: #FFFFFF;
+      --dark: #000000;
+      --gray: #333333;
+      background-color: #000000 !important;
+      color: #FFFFFF !important;
+    }
+
+    .high-contrast * {
+      background-color: #000000 !important;
+      color: #FFFFFF !important;
+      border-color: #FFFF00 !important;
+    }
+
+    .high-contrast a {
+      color: #FFFF00 !important;
+      text-decoration: underline !important;
+    }
+
+    .font-size-large {
+      --font-size-base: 120%;
+    }
+
+    .font-size-xlarge {
+      --font-size-base: 150%;
+    }
+
+    body {
+      font-size: var(--font-size-base);
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* SKIP TO CONTENT - PARA TECLADO */
+    .skip-to-content {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      z-index: 10000;
+      transition: top 0.3s;
+    }
+
+    .skip-to-content:focus {
+      top: 0;
+    }
+
+    /* HEADER FIXO COM DROPDOWN */
+    .fixed-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: var(--gradient-primary);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .fixed-header.collapsed .logo-img {
+      height: 70px;
+    }
+
+    .fixed-header.collapsed .subtitle,
+    .fixed-header.collapsed .header-utils {
+      display: none;
+    }
+
+    .fixed-header.collapsed .logo-central {
+      padding: 0.5rem 0;
+    }
+
+    .fixed-header.collapsed + main {
+      margin-top: 100px;
+    }
+
+    header {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 1rem 5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .logo-central {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-link {
+      display: block;
+    }
+
+    .logo-img {
+      height: 120px;
+      width: auto;
+      max-width: 100%;
+      transition: all 0.4s ease;
+      filter: drop-shadow(0 4px 12px rgba(255,102,0,0.4));
+      border-radius: 14px;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 8px 20px rgba(255,102,0,0.6));
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      color: #d0e8ff;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+      opacity: 0.92;
+    }
+
+    /* HEADER UTILS */
+    .header-utils {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      margin-top: 0.6rem;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .utils-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.5rem 0;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .utils-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .utils-item a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .utils-item a:hover {
+      color: var(--accent-start);
+    }
+
+    .utils-logo {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .utils-item:hover .utils-logo {
+      transform: scale(1.15);
+      filter: drop-shadow(0 0 10px rgba(255, 102, 0, 0.4));
+    }
+
+    .utils-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(1.1);
+      transition: all 0.3s ease;
+    }
+
+    .utils-item:hover .utils-logo img {
+      filter: brightness(1.3);
+    }
+
+    .utils-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .utils-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .utils-desc {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      text-align: left;
+      margin-top: 0.1rem;
+    }
+
+    /* MENU DROPDOWN CENTRALIZADO */
+    .dropdown-menu {
+      background: linear-gradient(to right, #e8ecef, #f5f7fa, #e8ecef);
+      padding: 0.5rem 5%;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.7rem 1.2rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      border-radius: 4px;
+    }
+
+    .nav-link:hover {
+      background: rgba(0,51,102,0.05);
+      color: var(--accent-start);
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-item:hover .nav-link svg {
+      transform: rotate(180deg);
+    }
+
+    /* DROPDOWN */
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 280px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      border-radius: 8px;
+      padding: 0.8rem 0;
+      display: none;
+      z-index: 1000;
+      border-top: 4px solid var(--accent-start);
+      animation: dropdownFade 0.3s ease;
+    }
+
+    @keyframes dropdownFade {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-item:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: var(--dark);
+      padding: 0.7rem 1.5rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--light-gray);
+      color: var(--accent-start);
+      padding-left: 2rem;
+    }
+
+    .dropdown-content a svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: rgba(0,0,0,0.1);
+      margin: 0.5rem 0;
+    }
+
+    /* WebMail destacado */
+    .nav-webmail {
+      background: var(--gradient-accent);
+      color: white !important;
+      border-radius: 30px;
+      padding: 0.6rem 1.5rem !important;
+      margin-left: 0.5rem;
+      box-shadow: 0 4px 15px rgba(255,102,0,0.3);
+      animation: pulse-webmail 2s infinite;
+    }
+
+    .nav-webmail:hover {
+      background: linear-gradient(135deg, #ff7f00, #ff9900) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,102,0,0.5) !important;
+      color: white !important;
+    }
+
+    .nav-webmail svg {
+      width: 18px;
+      height: 18px;
+      fill: white !important;
+      margin-right: 0.3rem;
+    }
+
+    @keyframes pulse-webmail {
+      0% { box-shadow: 0 4px 15px rgba(255,102,0,0.3); }
+      50% { box-shadow: 0 4px 20px rgba(255,102,0,0.5); }
+      100% { box-shadow: 0 4px 15px rgba(255,102,0,0.3); }
+    }
+
+    /* MAIN CONTENT */
+    main {
+      flex: 1;
+      margin-top: var(--header-height);
+      transition: margin-top 0.3s ease;
+    }
+
+    /* HERO CARROSSEL */
+    .hero {
+      position: relative;
+      width: 100vw;
+      height: 90vh;
+      min-height: 600px;
+      overflow: hidden;
+      margin: 0 !important;
+      margin-left: calc(-50vw + 50%);
+      padding-top: 0;
+    }
+
+    .slider { 
+      display: flex; 
+      width: 100%; 
+      height: 100%; 
+      transition: transform 0.8s ease-in-out; 
+    }
+    
+    .slide {
+      flex: 0 0 100%;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      animation: zoom 16s infinite ease-in-out;
+    }
+
+    @keyframes zoom { 
+      0% { background-size: 110%; } 
+      50% { background-size: 130%; } 
+      100% { background-size: 110%; } 
+    }
+
+    .slide-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      padding: 0 8%;
+      max-width: 1400px;
+      text-shadow: 3px 3px 12px rgba(0,0,0,0.85);
+      z-index: 5;
+    }
+
+    .slide-content h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.5rem, 7vw, 5.8rem);
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .slide-content p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 100;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      margin-bottom: 2.5rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 1.4rem 4rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(255,102,0,0.5);
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: scale(1.08) translateY(-6px);
+      box-shadow: 0 16px 40px rgba(255,102,0,0.6);
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.55);
+      color: white;
+      border: none;
+      padding: 1.2rem;
+      font-size: 3.5rem;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .prev { left: 2.5%; }
+    .next { right: 2.5%; }
+
+    .prev:hover, .next:hover {
+      background: rgba(0,0,0,0.85);
+      transform: translateY(-50%) scale(1.12);
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      background: rgba(255,255,255,0.65);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .dot.active {
+      background: white;
+      transform: scale(1.4);
+      box-shadow: 0 0 12px white;
+    }
+
+    /* NOVA SEÇÃO: O QUE VOCÊ PROCURA? */
+    .o-que-procura {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+      padding: 6rem 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .o-que-procura::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+    }
+
+    .o-que-procura h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 3.2rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      position: relative;
+      display: inline-block;
+    }
+
+    .o-que-procura h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-accent);
+      margin: 0.8rem auto;
+      border-radius: 2px;
+    }
+
+    .search-container {
+      max-width: 800px;
+      margin: 0 auto 4rem;
+      position: relative;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1.8rem 2.5rem;
+      font-size: 1.3rem;
+      border: 2px solid rgba(0,51,102,0.2);
+      border-radius: 60px;
+      outline: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-start);
+      box-shadow: 0 12px 35px rgba(255,102,0,0.2);
+      transform: translateY(-3px);
+    }
+
+    .search-button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--gradient-accent);
+      color: white;
+      border: none;
+      padding: 1.2rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+      box-shadow: 0 6px 20px rgba(255,102,0,0.3);
+    }
+
+    .search-button:hover {
+      background: linear-gradient(135deg, #ff7f00, #ff9900);
+      transform: translateY(-50%) scale(1.05);
+      box-shadow: 0 10px 25px rgba(255,102,0,0.4);
+    }
+
+    .categorias-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .categorias-titulo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .categorias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .categoria-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.35s ease;
+      border-top: 4px solid var(--accent-start);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      position: relative;
+    }
+
+    .categoria-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(255,102,0,0.15);
+    }
+
+    .categoria-card.servidor {
+      background: linear-gradient(135deg, #fff8e1, #fffde7);
+      border-top: 4px solid var(--accent-start);
+      border: 2px solid var(--accent-start);
+      box-shadow: 0 15px 40px rgba(255,102,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .categoria-card.servidor::before {
+      content: "DESTAQUE";
+      position: absolute;
+      top: 10px;
+      right: -35px;
+      background: var(--gradient-accent);
+      color: white;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 0.4rem 2.5rem;
+      transform: rotate(45deg);
+      box-shadow: 0 4px 12px rgba(255,102,0,0.4);
+      z-index: 2;
+    }
+
+    .categoria-card.servidor .categoria-icon {
+      background: var(--gradient-accent);
+    }
+
+    .categoria-card.servidor .categoria-icon svg {
+      fill: white;
+    }
+
+    .categoria-card.servidor h3 {
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .categoria-card.servidor:hover {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: 0 25px 60px rgba(255,102,0,0.3);
+    }
+
+    .categoria-icon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 1.2rem;
+      background: var(--gradient-blue-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .categoria-card:hover .categoria-icon {
+      background: var(--gradient-accent);
+      transform: scale(1.1);
+    }
+
+    .categoria-icon svg {
+      width: 30px;
+      height: 30px;
+      fill: var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .categoria-card:hover .categoria-icon svg {
+      fill: white;
+    }
+
+    .categoria-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .categoria-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* ACESSO RÁPIDO */
+    .acesso-rapido {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 5rem 5% 4rem;
+    }
+    
+    .acesso-rapido h2 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, #ffffff, #ffecb3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      letter-spacing: 1px;
+    }
+    
+    .grid-rapido {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .card-rapido {
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2.8rem 1.8rem;
+      text-align: center;
+      transition: all 0.35s ease;
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    
+    .card-rapido:hover {
+      transform: translateY(-14px) scale(1.03);
+      background: rgba(255,255,255,0.32);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    
+    .card-rapido svg {
+      width: 70px;
+      height: 70px;
+      fill: #ffffff;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    
+    .card-rapido a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.35rem;
+      display: block;
+      transition: 0.3s;
+    }
+    
+    .card-rapido a:hover {
+      color: var(--accent-start);
+      text-shadow: 0 0 10px rgba(255,102,0,0.6);
+    }
+
+    /* O QUE VOCÊ PRECISA? */
+    .o-que-precisa {
+      background: linear-gradient(to bottom, #f8f9fa, #e8f0fe);
+      padding: 5rem 5% 4rem;
+    }
+
+    .o-que-precisa h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent-start));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .colunas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .coluna {
+      background: white;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      transition: all 0.35s ease;
+      border-top: 5px solid var(--accent-start);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coluna:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(255,102,0,0.25);
+    }
+
+    .coluna h3 {
+      color: var(--primary);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .coluna ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .coluna li {
+      margin: 1.2rem 0;
+      text-align: center;
+    }
+
+    .coluna a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 1.15rem;
+      transition: 0.3s;
+      display: block;
+    }
+
+    .coluna a:hover {
+      color: var(--accent-start);
+      font-weight: 600;
+    }
+
+    .coluna-cidadao {
+      background: linear-gradient(135deg, #e8f0fe, #d0e8ff);
+      border-top: 5px solid var(--primary);
+    }
+
+    .coluna-empreendedor {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border-top: 5px solid var(--green-start);
+    }
+
+    /* PONTOS TURÍSTICOS */
+    .pontos-turisticos {
+      background: linear-gradient(135deg, #0a1f3a 0%, #1a3b5f 100%);
+      padding: 6rem 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pontos-turisticos::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gradient-accent);
+      z-index: 1;
+    }
+
+    .pontos-turisticos h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 3.5rem;
+      color: white;
+      margin-bottom: 1rem;
+      text-align: center;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .pontos-turisticos h2::after {
+      content: '';
+      display: block;
+      width: 120px;
+      height: 4px;
+      background: var(--gradient-accent);
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    .subtitulo-turisticos {
+      text-align: center;
+      color: rgba(255,255,255,0.85);
+      font-size: 1.4rem;
+      margin-bottom: 4rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .grid-turisticos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .ponto-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+
+    .ponto-card.grande {
+      grid-column: span 2;
+      aspect-ratio: 21/9;
+    }
+
+    .ponto-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+      filter: brightness(0.85);
+    }
+
+    .ponto-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 70px rgba(255,102,0,0.3);
+    }
+
+    .ponto-card:hover img {
+      transform: scale(1.08);
+      filter: brightness(1);
+    }
+
+    .ponto-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 3rem 2.5rem 2rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+      color: white;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+      opacity: 0.9;
+    }
+
+    .ponto-card:hover .ponto-overlay {
+      transform: translateY(0);
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 60%, transparent 100%);
+      opacity: 1;
+    }
+
+    .ponto-overlay h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .ponto-overlay p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .ponto-badge {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 2;
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: all 0.4s ease 0.2s;
+    }
+
+    .ponto-card:hover .ponto-badge {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .ver-mais-container {
+      text-align: center;
+      margin-top: 5rem;
+    }
+
+    .ver-mais-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--gradient-accent);
+      color: white;
+      border: none;
+      padding: 1.5rem 3.5rem;
+      border-radius: 60px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(255,102,0,0.3);
+    }
+
+    .ver-mais-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(255,102,0,0.5);
+      padding-right: 4rem;
+    }
+
+    .ver-mais-btn::after {
+      content: '→';
+      transition: transform 0.3s ease;
+    }
+
+    .ver-mais-btn:hover::after {
+      transform: translateX(8px);
+    }
+
+    /* COMUNICADOS - DESIGN LIMPO */
+    .comunicados {
+      background: #ffffff;
+      padding: 6rem 5%;
+      position: relative;
+    }
+
+    .comunicados h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .comunicados h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-accent);
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    .comunicados-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 3rem auto;
+    }
+
+    .comunicado-item {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .comunicado-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(255,102,0,0.08);
+      border-color: var(--accent-start);
+    }
+
+    .comunicado-tag {
+      display: inline-block;
+      background: rgba(255,102,0,0.08);
+      color: var(--accent-start);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .comunicado-item h3 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .comunicado-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gray);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .comunicado-meta svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .comunicado-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .comunicado-link:hover {
+      color: var(--accent-start);
+      gap: 0.8rem;
+    }
+
+    .comunicado-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .todos-comunicados {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .todos-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 0.8rem 2.5rem;
+      border-radius: 40px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .todos-btn:hover {
+      background: var(--primary);
+      color: white;
+      gap: 1rem;
+    }
+
+    /* REDES SOCIAIS */
+    .redes-sociais-compacta {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+      padding: 4rem 5%;
+      text-align: center;
+      position: relative;
+    }
+
+    .redes-sociais-compacta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    }
+
+    .redes-sociais-compacta h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+    }
+
+    .redes-sociais-compacta h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+      margin: 0.8rem auto;
+      border-radius: 2px;
+    }
+
+    .subtitulo-redes-compacta {
+      text-align: center;
+      color: var(--gray);
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .redes-container-compacta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .rede-item-compacta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: 1.5rem 2rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      min-width: 160px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .rede-item-compacta:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      border-color: var(--accent-start);
+    }
+
+    .rede-item-compacta.facebook:hover {
+      border-color: #1877F2;
+    }
+
+    .rede-item-compacta.instagram:hover {
+      border-color: #E4405F;
+    }
+
+    .rede-item-compacta.whatsapp:hover {
+      border-color: #25D366;
+    }
+
+    .rede-icon-compacta {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .rede-item-compacta.facebook .rede-icon-compacta {
+      background: #1877F2;
+    }
+
+    .rede-item-compacta.instagram .rede-icon-compacta {
+      background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+    }
+
+    .rede-item-compacta.whatsapp .rede-icon-compacta {
+      background: #25D366;
+    }
+
+    .rede-item-compacta:hover .rede-icon-compacta {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .rede-nome-compacta {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .rede-cta-compacta {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-top: 0.3rem;
+    }
+
+    /* RODAPÉ NORMAL - NÃO FIXO */
+    footer {
+      background: 
+        linear-gradient(rgba(12, 45, 92, 0.95), rgba(12, 45, 92, 0.98)),
+        url('imagens/lago-javary-fundo.jpg') center/cover no-repeat;
+      color: white;
+      padding: 4rem 5% 2rem;
+      position: relative;
+      margin-top: auto;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+      z-index: 1;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-column h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: white;
+      position: relative;
+      padding-bottom: 0.8rem;
+    }
+
+    .footer-column h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--accent-start);
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-column a {
+      color: #d0e8ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-column a:hover {
+      color: var(--accent-start);
+      transform: translateX(5px);
+    }
+
+    .footer-column a svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .footer-logo-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      height: 100px;
+      width: auto;
+      max-width: 100%;
+      transition: all 0.4s ease;
+      filter: drop-shadow(0 4px 12px rgba(255,102,0,0.3));
+      border-radius: 14px;
+    }
+
+    .footer-logo:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 8px 20px rgba(255,102,0,0.5));
+    }
+
+    .footer-slogan {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #d0e8ff;
+      max-width: 250px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 3rem;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-bottom p {
+      color: #a0c8ff;
+      font-size: 0.9rem;
+    }
+
+    /* WIDGET DE ACESSIBILIDADE FLUTUANTE */
+    .accessibility-widget {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .accessibility-panel {
+      background: var(--gradient-primary);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      width: 300px;
+      max-width: 90vw;
+      border: 3px solid var(--accent-start);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .accessibility-panel.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .accessibility-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .accessibility-header h3 {
+      color: white;
+      font-size: 1.2rem;
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .close-panel {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .accessibility-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .accessibility-option:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(-5px);
+    }
+
+    .accessibility-option.active {
+      background: var(--gradient-accent);
+      border-color: white;
+    }
+
+    .accessibility-icon {
+      width: 24px;
+      height: 24px;
+      fill: white;
+      flex-shrink: 0;
+    }
+
+    .accessibility-text {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 500;
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .accessibility-toggle {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-accent);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(255, 102, 0, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .accessibility-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(255, 102, 0, 0.6);
+    }
+
+    .accessibility-toggle svg {
+      width: 30px;
+      height: 30px;
+      fill: white;
+    }
+
+    .accessibility-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #FF0000;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: bold;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Ajuste para o VLibras não sobrepor o widget de acessibilidade */
+    .govlibras {
+      z-index: 9998 !important;
+      bottom: 100px !important;
+      left: 20px !important;
+    }
+
+    .govlibras-button {
+      background: var(--gradient-accent) !important;
+      border: 2px solid white !important;
+      box-shadow: 0 4px 20px rgba(255,102,0,0.4) !important;
+    }
+
+    .govlibras-button:hover {
+      transform: scale(1.1) !important;
+      box-shadow: 0 6px 25px rgba(255,102,0,0.6) !important;
+    }
+
+    @media (max-width: 768px) {
+      .govlibras {
+        bottom: 90px !important;
+        left: 10px !important;
+      }
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 1200px) {
+      .grid-turisticos {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .ponto-card.grande {
+        grid-column: span 1;
+        aspect-ratio: 16/9;
+      }
+
+      .comunicados-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .slide-content h1   { font-size: 4.2rem; }
+      .slide-content p    { font-size: 1.9rem; }
+      .btn                { padding: 1.2rem 3.5rem; font-size: 1.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --header-height: 220px;
+      }
+
+      .header-utils {
+        gap: 1.5rem;
+      }
+      
+      .utils-item {
+        gap: 0.6rem;
+      }
+      
+      .utils-logo {
+        width: 32px;
+        height: 32px;
+      }
+      
+      .utils-title {
+        font-size: 0.85rem;
+      }
+
+      .nav-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-menu {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.3rem;
+        align-items: center;
+      }
+
+      .nav-item {
+        width: 100%;
+      }
+
+      .nav-link {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .dropdown-content {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border-top: none;
+        border-left: 3px solid var(--accent-start);
+        margin-left: 0;
+        display: none;
+      }
+
+      .nav-item:hover .dropdown-content {
+        display: block;
+      }
+
+      .nav-webmail {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .slide-content h1   { font-size: 3.2rem; }
+      .slide-content p    { font-size: 1.6rem; }
+      .btn                { padding: 1rem 3rem; font-size: 1.3rem; }
+      .prev, .next        { font-size: 2.8rem; padding: 1rem; }
+
+      .o-que-procura h2 {
+        font-size: 2.5rem;
+      }
+      
+      .search-input {
+        padding: 1.5rem 2rem;
+        font-size: 1.1rem;
+      }
+      
+      .search-button {
+        padding: 1rem 1.8rem;
+        font-size: 1rem;
+      }
+      
+      .categorias-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.2rem;
+      }
+      
+      .categoria-card {
+        padding: 1.8rem 1.2rem;
+        min-height: 160px;
+      }
+      
+      .categoria-card h3 {
+        font-size: 1.2rem;
+      }
+
+      .categoria-card.servidor::before {
+        font-size: 0.7rem;
+        right: -40px;
+        padding: 0.3rem 2.2rem;
+      }
+
+      .pontos-turisticos h2 {
+        font-size: 2.8rem;
+      }
+      
+      .subtitulo-turisticos {
+        font-size: 1.2rem;
+        margin-bottom: 3rem;
+      }
+      
+      .ponto-overlay {
+        padding: 2rem 1.5rem 1.5rem;
+      }
+      
+      .ponto-overlay h3 {
+        font-size: 1.8rem;
+      }
+      
+      .ponto-badge {
+        top: 15px;
+        right: 15px;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .comunicados h2 {
+        font-size: 2.2rem;
+      }
+
+      .comunicados-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .redes-sociais-compacta h2 {
+        font-size: 2rem;
+      }
+      
+      .redes-container-compacta {
+        gap: 1.5rem;
+      }
+      
+      .rede-item-compacta {
+        min-width: 140px;
+        padding: 1.2rem 1.5rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .footer-column h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .footer-column a {
+        justify-content: center;
+      }
+
+      .footer-logo-section {
+        align-items: center;
+      }
+
+      .footer-slogan {
+        text-align: center;
+      }
+
+      .accessibility-widget {
+        right: 10px;
+        bottom: 10px;
+      }
+      
+      .accessibility-panel {
+        width: 280px;
+      }
+      
+      .accessibility-toggle {
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      :root {
+        --header-height: 280px;
+      }
+
+      .header-utils {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+      
+      .utils-item {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+      }
+
+      .fixed-header.collapsed + main {
+        margin-top: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SKIP TO CONTENT - PARA USUÁRIOS DE TECLADO -->
+  <a href="#main-content" class="skip-to-content">Ir para o conteúdo principal</a>
+
+  <!-- HEADER FIXO COM DROPDOWN -->
+  <div class="fixed-header" id="fixedHeader">
+    <header>
+      <div class="logo-central">
+        <a href="index.html" class="logo-link">
+          <img src="imagens/logo2.png" alt="Brasão / Logo do Município de Miguel Pereira" class="logo-img">
+        </a>
+        <div class="subtitle">O terceiro melhor clima do mundo abraça você</div>
+      </div>
+
+      <!-- HEADER UTILS -->
+      <div class="header-utils">
+        <!-- 1. Acesso à Informação -->
+        <div class="utils-item">
+          <a href="informacao.html">
+            <div class="utils-logo">
+              <img src="imagens/acesso.png" alt="Logo Acesso à Informação">
+            </div>
+            <div class="utils-text">
+              <span class="utils-title">Acesso à Informação</span>
+              <span class="utils-desc">Transparência pública</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 2. LGPD -->
+        <div class="utils-item">
+          <a href="lgpd.html">
+            <div class="utils-logo">
+              <img src="imagens/cadeado.png" alt="Logo LGPD">
+            </div>
+            <div class="utils-text">
+              <span class="utils-title">LGPD</span>
+              <span class="utils-desc">Proteção de dados</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 3. Portal da Transparência -->
+        <div class="utils-item">
+          <a href="https://transparencia.miguelpereira.rj.gov.br/">
+            <div class="utils-logo">
+              <img src="imagens/transp.png" alt="Logo Transparência">
+            </div>
+            <div class="utils-text">
+              <span class="utils-title">Portal da Transparência</span>
+              <span class="utils-desc">Dados abertos</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 4. RADAR DA TRANSPARÊNCIA -->
+        <div class="utils-item">
+          <a href="https://radardatransparencia.atricon.org.br/">
+            <div class="utils-logo">
+              <img src="imagens/radar.png" alt="Logo Radar da Transparência">
+            </div>
+            <div class="utils-text">
+              <span class="utils-title">Radar da Transparência</span>
+              <span class="utils-desc">Monitoramento em tempo real</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MENU DROPDOWN CENTRALIZADO -->
+    <div class="dropdown-menu">
+      <div class="nav-container">
+        <ul class="nav-menu">
+          <!-- A Prefeitura -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              A Prefeitura
+              <svg viewBox="0 0 24 24">
+                <path d="M7 10l5 5 5-5z"/>
+              </svg>
+            </a>
+            <div class="dropdown-content">
+              <a href="pmmp.html">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Sobre a Prefeitura
+              </a>
+              <a href="secretarias.html">
+                <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V9h14v10z"/></svg>
+                Secretarias
+              </a>
+              <a href="https://transparencia.miguelpereira.rj.gov.br/ver20230623/tmp/PortalServices/LC-343-22-ESTRUTURA-ORGANIZACIONAL.pdf">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 18H6V4h7v5h5v11z"/></svg>
+                Estrutura Organizacional
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="ouvidoria.html">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+                Ouvidoria
+              </a>
+            </div>
+          </li>
+
+          <!-- Cidadão -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              Cidadão
+              <svg viewBox="0 0 24 24">
+                <path d="M7 10l5 5 5-5z"/>
+              </svg>
+            </a>
+            <div class="dropdown-content">
+              <a href="cidadao.html#servicos">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10z"/></svg>
+                Serviços Online
+              </a>
+              <a href="https://trb.pmmp.rj.gov.br/trb5/form.jsp?sys=TR2&action=openform&formID=8872">
+                <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                IPTU
+              </a>
+              <a href="https://trb.pmmp.rj.gov.br/trb5/form.jsp?sys=TR2&action=openform&formID=464569379">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                Certidões e Documentos
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="cidadao.html">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7v-7zm4-3h2v10h-2V7zm4 6h2v4h-2v-4z"/></svg>
+                Todos os serviços
+              </a>
+            </div>
+          </li>
+
+          <!-- Empreendedor -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              Empreendedor
+              <svg viewBox="0 0 24 24">
+                <path d="M7 10l5 5 5-5z"/>
+              </svg>
+            </a>
+            <div class="dropdown-content">
+              <a href="cidadao.html#empresas">
+                <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 16H4V10h16v10zm-2-6h-6v-2h6v2z"/></svg>
+                Abertura de Empresas
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7v-7zm4-3h2v10h-2V7zm4 6h2v4h-2v-4z"/></svg>
+                Alvarás e Licenças
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6-2.28 0-2.52 4-3.72 6-3.72s6 1.2 6 3.72c-1.57 1.46-3.97 2.28-6 2.28z"/></svg>
+                Incentivos Fiscais
+              </a>
+              <a href="https://miguelpereirarj.webiss.com.br/">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM18 12h-5v5h5v-5z"/></svg>
+                Nota Fiscal Eletrônica
+              </a>
+            </div>
+          </li>
+
+          <!-- Turismo -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              Turismo
+              <svg viewBox="0 0 24 24">
+                <path d="M7 10l5 5 5-5z"/>
+              </svg>
+            </a>
+            <div class="dropdown-content">
+              <a href="tur.html">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Pontos Turísticos
+              </a>
+              <a href="gastronomia.html">
+                <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+                Gastronomia
+              </a>
+              <a href="hospedagem.html">
+                <svg viewBox="0 0 24 24"><path d="M19 7h-1V5c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v2H5c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-7-2h4v2h-4V5zM5 9h14v11h-2v-5H7v5H5V9zm4 8h6v2H9v-2z"/></svg>
+                Hospedagem
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="eventos.html">
+                <svg viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>
+                Calendário de Eventos
+              </a>
+            </div>
+          </li>
+
+          <!-- Transparência -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              Transparência
+              <svg viewBox="0 0 24 24">
+                <path d="M7 10l5 5 5-5z"/>
+              </svg>
+            </a>
+            <div class="dropdown-content">
+              <a href="https://transparencia.miguelpereira.rj.gov.br/">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6-2.28 0-2.52 4-3.72 6-3.72s6 1.2 6 3.72c-1.57 1.46-3.97 2.28-6 2.28z"/></svg>
+                Portal da Transparência
+              </a>
+              <a href="https://transparencia.miguelpereira.rj.gov.br/?serv=113">
+                <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                Diário Oficial
+              </a>
+              <a href="https://transparencia.miguelpereira.rj.gov.br/?serv=106">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7v-7zm4-3h2v10h-2V7zm4 6h2v4h-2v-4z"/></svg>
+                Licitações e Contratos
+              </a>
+              <a href="https://monitora.rj.gov.br/">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                Monitora RJ
+              </a>
+              <a href="https://radardatransparencia.atricon.org.br/">
+                <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                Radar da Transparência
+              </a>
+            </div>
+          </li>
+
+          <!-- Notícias -->
+          <li class="nav-item">
+            <a href="comunicados.html" class="nav-link">Notícias</a>
+          </li>
+
+          <!-- Ouvidoria -->
+          <li class="nav-item">
+            <a href="ouvidoria.html" class="nav-link">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+              </svg>
+              Ouvidoria
+            </a>
+          </li>
+
+          <!-- WebMail DESTACADO -->
+          <li class="nav-item">
+            <a href="https://webmail.miguelpereira.rj.gov.br/" class="nav-link nav-webmail">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
+              </svg>
+              WebMail
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="main-content">
+    
+    <!-- Carrossel -->
+    <section class="hero">
+      <div class="slider" id="slider">
+        <div class="slide" style="background-image: url('imagens/banner1.jpeg');">
+          <div class="slide-content">
+            <p>O terceiro melhor clima do mundo abraça você</p>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image: url('imagens/banner2.jpg');">
+          <div class="slide-content">
+            <p>Seu refúgio de paz e natureza em plena serra</p>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image: url('imagens/banner3.jpeg');">
+          <div class="slide-content">
+            <p>Clima perfeito, cultura vibrante e memórias eternas</p>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image: url('imagens/banner4.jpg');">
+          <div class="slide-content">
+            <p>A Serra mais bonita do Brasil!</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+      <button class="next" onclick="moveSlide(1)">&#10095;</button>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- SEÇÃO: O QUE VOCÊ PROCURA? -->
+    <section class="o-que-procura">
+      <h2>O que você procura?</h2>
+      
+      <div class="search-container">
+        <div class="search-box">
+          <input type="text" class="search-input" placeholder="Digite o serviço ou informação que procura...">
+          <button class="search-button">Buscar</button>
+        </div>
+      </div>
+      
+      <div class="categorias-container">
+        <h3 class="categorias-titulo">Categorias mais procuradas</h3>
+        <div class="categorias-grid">
+          <!-- Card de Servidor DESTACADO -->
+          <div class="categoria-card servidor" onclick="location.href='https://psp.pmmp.rj.gov.br/portal/form.jsp?sys=PSP&action=openform&formID=8274'">
+            <div class="categoria-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+              </svg>
+            </div>
+            <h3>Portal do Servidor</h3>
+            <p>Acesso exclusivo para servidores municipais</p>
+          </div>
+          
+          <!-- Portal da Transparência -->
+          <div class="categoria-card" onclick="location.href='https://transparencia.miguelpereira.rj.gov.br/?serv=106'">
+            <div class="categoria-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7v-7zm4-3h2v10h-2V7zm4 6h2v4h-2v-4z"/>
+              </svg>
+            </div>
+            <h3>Licitações e Contratos</h3>
+            <p>Acesso a dados públicos e informações sobre pregões</p>
+          </div>
+          
+          <!-- Diário Oficial -->
+          <div class="categoria-card" onclick="location.href='https://transparencia.miguelpereira.rj.gov.br/?serv=113'">
+            <div class="categoria-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+              </svg>
+            </div>
+            <h3>Diário Oficial</h3>
+            <p>Publicações oficiais do município</p>
+          </div>
+          
+          <!-- Sistemas -->
+          <div class="categoria-card" onclick="location.href='https://miguelpereira.rj.gov.br/#'">
+            <div class="categoria-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 8h4V4H4v4zm6 0h4V4h-4v4zm6 0h4V4h-4v4zM4 14h4v-4H4v4zm6 0h4v-4h-4v4zm6 0h4v-4h-4v4zM4 20h4v-4H4v4zm6 0h4v-4h-4v4zm6 0h4v-4h-4v4z"/>
+              </svg>
+            </div>
+            <h3>Sistemas</h3>
+            <p>Acesso aos sistemas municipais</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACESSO RÁPIDO -->
+    <section class="acesso-rapido">
+      <h2>Acesso Rápido</h2>
+      <div class="grid-rapido">
+        <div class="card-rapido">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-8l-3 4.5L9 12l-4 6h14l-5-8z"/></svg>
+          <a href="secretarias.html">Acesso às Secretarias</a>
+        </div>
+       
+        <div class="card-rapido">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM18 8h-5v5h5V8zm-7 0H6v10h5V8z"/></svg>
+          <a href="https://miguelpereirarj.webiss.com.br/">Nota Fiscal Eletrônica</a>
+        </div>
+        <div class="card-rapido">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          <a href="https://monitora.rj.gov.br/">Monitora RJ</a>
+        </div>
+        <div class="card-rapido">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+          <a href="ouvidoria.html">Ouvidoria Municipal</a>
+        </div>
+        <div class="card-rapido">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-8l-3 4.5L9 12l-4 6h14l-5-8z"/></svg>
+          <a href="https://trb.pmmp.rj.gov.br/trb5/form.jsp?sys=TR2&action=openform&formID=8872">IPTU</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- O QUE VOCÊ PRECISA? -->
+    <section class="o-que-precisa">
+      <h2>O que você precisa?</h2>
+      <div class="colunas">
+        <div class="coluna coluna-cidadao">
+          <h3>Cidadão</h3>
+          <ul>
+            <li><a href="https://trb.pmmp.rj.gov.br/trb5/form.jsp?sys=TR2&action=openform&formID=464569379">Emissão de certidões e documentos</a></li>
+            <li><a href="https://trb.pmmp.rj.gov.br/trb5/form.jsp?sys=TR2&action=openform&formID=8872">Consulta e pagamento de IPTU</a></li>
+            <li><a href="http://mpprevi.miguelpereira.rj.gov.br/portal/login">Contracheque Aposentados e Pensionistas</a></li>
+            <li><a href="https://adm.pmmp.rj.gov.br/adm/form.jsp?sys=PRO&action=openform&formID=7175">Consulta de Processos</a></li>
+            <li><a href="https://transparencia.miguelpereira.rj.gov.br/?serv=685">Fale Conosco</a></li>
+          </ul>
+        </div>
+        <div class="coluna coluna-empreendedor">
+          <h3>Empreendedor</h3>
+          <ul>
+            <li><a href="#">Abertura e alteração de empresas</a></li>
+            <li><a href="#">Emissão de alvarás e licenças</a></li>
+            <li><a href="#">Consulta de licitações e editais</a></li>
+            <li><a href="#">Incentivos fiscais e programas de apoio</a></li>
+            <li><a href="#">Cadastro municipal de fornecedores</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PONTOS TURÍSTICOS -->
+    <section class="pontos-turisticos">
+      <h2>Descubra Miguel Pereira</h2>
+      <div class="subtitulo-turisticos">Explore os encantos da cidade com o terceiro melhor clima do mundo</div>
+      
+      <div class="grid-turisticos">
+        <!-- Ponto 1 - Destaque -->
+        <div class="ponto-card grande">
+          <img src="imagens/final.jpg" alt="Lago Javary" loading="lazy">
+          <div class="ponto-overlay">
+            <h3>Lago Javary</h3>
+            <p>O coração de Miguel Pereira, com paisagens deslumbrantes e opções de lazer para toda a família.</p>
+          </div>
+          <div class="ponto-badge">Cartão Postal</div>
+        </div>
+        
+        <!-- Ponto 2 -->
+        <div class="ponto-card">
+          <img src="imagens/calcadaograwatta.jpg" alt="Calçadão do Grawatta" loading="lazy">
+          <div class="ponto-overlay">
+            <h3>Calçadão do Grawatta</h3>
+            <p>Centro gastronômico e cultural da cidade.</p>
+          </div>
+          <div class="ponto-badge">Gastronomia</div>
+        </div>
+        
+        <!-- Ponto 3 -->
+        <div class="ponto-card">
+          <img src="imagens/terradosdinos.jpeg" alt="Terra dos Dinos" loading="lazy">
+          <div class="ponto-overlay">
+            <h3>Terra dos Dinos</h3>
+            <p>Parque temático com réplicas de dinossauros.</p>
+          </div>
+          <div class="ponto-badge">Família</div>
+        </div>
+        
+        <!-- Ponto 4 -->
+        <div class="ponto-card">
+          <img src="imagens/ruatorta.jpg" alt="Rua Torta" loading="lazy">
+          <div class="ponto-overlay">
+            <h3>Rua Torta</h3>
+            <p>Ilusão de ótica fascinante.</p>
+          </div>
+          <div class="ponto-badge">Curiosidade</div>
+        </div>
+        
+        <!-- Ponto 5 -->
+        <div class="ponto-card">
+          <img src="imagens/viaduto.jpg" alt="Viaduto Paulo de Frontin" loading="lazy">
+          <div class="ponto-overlay">
+            <h3>Viaduto Paulo de Frontin</h3>
+            <p>Vista panorâmica da serra.</p>
+          </div>
+          <div class="ponto-badge">Vista</div>
+        </div>
+        
+        <!-- Ponto 6 -->
+        <div class="ponto-card">
+          <img src="imagens/cachoeiras.jpg" alt="Cachoeiras" loading="lazy">
+          <div class="ponto-overlay">
+            <h3>Cachoeiras</h3>
+            <p>Águas cristalinas e trilhas ecológicas.</p>
+          </div>
+          <div class="ponto-badge">Natureza</div>
+        </div>
+
+        <!-- Ponto 7 -->
+        <div class="ponto-card">
+          <img src="imagens/trilha.jpg" alt="Trilhas" loading="lazy">
+          <div class="ponto-overlay">
+            <h3>Trilhas</h3>
+            <p>As melhores vistas da região.</p>
+          </div>
+          <div class="ponto-badge">Natureza</div>
+        </div>
+      </div>
+      
+      <div class="ver-mais-container">
+        <button class="ver-mais-btn" onclick="window.location.href='tur.html'">
+          Conheça todos os pontos turísticos
+        </button>
+      </div>
+    </section>
+
+    <!-- COMUNICADOS - DESIGN LIMPO -->
+    <section class="comunicados">
+      <h2>Comunicados</h2>
+      
+      <div class="comunicados-grid">
+        <!-- Comunicado 1 -->
+        <div class="comunicado-item">
+          <span class="comunicado-tag">Educação</span>
+          <h3>Transporte Escolar 2026</h3>
+          <div class="comunicado-meta">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+            </svg>
+            <span>26 jan - 06 fev 2026</span>
+          </div>
+          <a href="#" class="comunicado-link">
+            Saiba mais
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Comunicado 2 -->
+        <div class="comunicado-item">
+          <span class="comunicado-tag">Educação</span>
+          <h3>Confirmação de Matrícula</h3>
+          <div class="comunicado-meta">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+            </svg>
+            <span>27 a 30 jan 2026</span>
+          </div>
+          <a href="#" class="comunicado-link">
+            Ver documentação
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Comunicado 3 -->
+        <div class="comunicado-item">
+          <span class="comunicado-tag">Turismo</span>
+          <h3>Park Aventura Animal</h3>
+          <div class="comunicado-meta">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6z"/>
+            </svg>
+            <span>Novidade na cidade</span>
+          </div>
+          <a href="#" class="comunicado-link">
+            Conheça o parque
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Comunicado 4 -->
+        <div class="comunicado-item">
+          <span class="comunicado-tag">Saúde</span>
+          <h3>Dança ao Ar Livre</h3>
+          <div class="comunicado-meta">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6z"/>
+            </svg>
+            <span>Sáb e Dom, 8h-9h</span>
+          </div>
+          <a href="#" class="comunicado-link">
+            Participe
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Comunicado 5 -->
+        <div class="comunicado-item">
+          <span class="comunicado-tag">Obras</span>
+          <h3>Cidade da Saúde</h3>
+          <div class="comunicado-meta">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+            </svg>
+            <span>91% concluída</span>
+          </div>
+          <a href="#" class="comunicado-link">
+            Acompanhe as obras
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Comunicado 6 -->
+        <div class="comunicado-item">
+          <span class="comunicado-tag">Eventos</span>
+          <h3>Festival de Balonismo</h3>
+          <div class="comunicado-meta">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+            </svg>
+            <span>Março 2026</span>
+          </div>
+          <a href="#" class="comunicado-link">
+            Programação
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="todos-comunicados">
+        <button class="todos-btn" onclick="window.location.href='comunicados.html'">
+          Ver todos
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- REDES SOCIAIS -->
+    <section class="redes-sociais-compacta">
+      <h2>Redes Sociais</h2>
+      <div class="subtitulo-redes-compacta">Acompanhe a Prefeitura nas redes</div>
+      
+      <div class="redes-container-compacta">
+        <!-- Facebook -->
+        <div class="rede-item-compacta facebook" onclick="window.open('https://www.facebook.com/prefeituramiguelpereira', '_blank')">
+          <div class="rede-icon-compacta">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.992 22 12z"/>
+            </svg>
+          </div>
+          <div class="rede-nome-compacta">Facebook</div>
+          <div class="rede-cta-compacta">Curta nossa página</div>
+        </div>
+        
+        <!-- Instagram -->
+        <div class="rede-item-compacta instagram" onclick="window.open('https://www.instagram.com/prefeiturademiguelpereira', '_blank')">
+          <div class="rede-icon-compacta">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.326 3.608 1.301.975.975 1.239 2.242 1.301 3.608.058 1.266.069 1.646.069 4.85s-.012 3.584-.069 4.85c-.062 1.366-.326 2.633-1.301 3.608-.975.975-2.242 1.239-3.608 1.301-1.266.058-1.646.069-4.85.069s-3.584-.012-4.85-.069c-1.366-.062-2.633-.326-3.608-1.301-.975.975-1.239 2.242-1.301 3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.069-4.85c.062-1.366.326-2.633 1.301-3.608C4.838 2.489 6.105 2.225 7.471 2.163 8.737 2.105 9.117 2.093 12.321 2.093zM12 0C8.741 0 8.332.009 7.052.072 5.775.135 4.905.333 4.14.63c-.766.297-1.416.697-2.066 1.347S.927 3.374.63 4.14C.333 4.905.135 5.775.072 7.052.009 8.332 0 8.741 0 12s.009 3.668.072 4.948c.063 1.277.261 2.147.558 2.912.297.766.697 1.416 1.347 2.066s1.3 1.05 2.066 1.347c.765.297 1.635.495 2.912.558C8.332 24 8.741 24 12 24s3.668-.009 4.948-.072c1.277-.063 2.147-.261 2.912-.558.766-.297 1.416-.697 2.066-1.347s1.05-1.3 1.347-2.066c.297-.765.495-1.635.558-2.912C24 15.668 24 15.259 24 12s-.009-3.668-.072-4.948c-.063-1.277-.261-2.147-.558-2.912-.297-.766-.697-1.416-1.347-2.066S19.374.927 18.608.63C17.843.333 16.973.135 15.696.072 14.416.009 14.007 0 10.759 0h1.242z"/>
+            </svg>
+          </div>
+          <div class="rede-nome-compacta">Instagram</div>
+          <div class="rede-cta-compacta">Siga nosso perfil</div>
+        </div>
+        
+        <!-- WhatsApp -->
+        <div class="rede-item-compacta whatsapp" onclick="window.open('https://wa.me/552424XXXXXXX', '_blank')">
+          <div class="rede-icon-compacta">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+              <path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.96 9.96 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/>
+            </svg>
+          </div>
+          <div class="rede-nome-compacta">WhatsApp</div>
+          <div class="rede-cta-compacta">Fale conosco</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WIDGET DE ACESSIBILIDADE FLUTUANTE -->
+  <div class="accessibility-widget">
+    <div class="accessibility-panel" id="accessibilityPanel">
+      <div class="accessibility-header">
+        <h3>Acessibilidade</h3>
+        <button class="close-panel" onclick="toggleAccessibilityPanel()" aria-label="Fechar painel de acessibilidade">×</button>
+      </div>
+      
+      <div class="accessibility-option" onclick="toggleHighContrast()" id="highContrastOption">
+        <svg class="accessibility-icon" viewBox="0 0 24 24">
+          <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+        </svg>
+        <span class="accessibility-text">Alto Contraste</span>
+      </div>
+      
+      <div class="accessibility-option" onclick="increaseFontSize()" id="increaseFontOption">
+        <svg class="accessibility-icon" viewBox="0 0 24 24">
+          <path d="M9 4v3h5v12h3V7h5V4H9zm-7 8h3v7h3v-7h3V9H2v3z"/>
+        </svg>
+        <span class="accessibility-text">Aumentar Fonte</span>
+      </div>
+      
+      <div class="accessibility-option" onclick="decreaseFontSize()" id="decreaseFontOption">
+        <svg class="accessibility-icon" viewBox="0 0 24 24">
+          <path d="M5.5 22v-2H11v2H5.5zm6.5-6v-2h11v2H12zm0-6V8h11v2H12z"/>
+        </svg>
+        <span class="accessibility-text">Diminuir Fonte</span>
+      </div>
+      
+      <div class="accessibility-option" onclick="resetAccessibility()" id="resetOption">
+        <svg class="accessibility-icon" viewBox="0 0 24 24">
+          <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+        </svg>
+        <span class="accessibility-text">Redefinir</span>
+      </div>
+      
+      <div class="accessibility-option" onclick="activateScreenReader()">
+        <svg class="accessibility-icon" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        <span class="accessibility-text">Leitor de Tela</span>
+      </div>
+    </div>
+    
+    <button class="accessibility-toggle" onclick="toggleAccessibilityPanel()" aria-label="Abrir painel de acessibilidade">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+      <div class="accessibility-badge" id="accessibilityBadge">A</div>
+    </button>
+  </div>
+
+  <!-- VLibras - Plugin oficial do Governo Federal -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <!-- RODAPÉ NORMAL - NÃO FIXO -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo-section">
+       
+        <div class="footer-slogan">
+        
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Prefeitura</h4>
+        <ul>
+          <li><a href="pmmp.html">Sobre a Prefeitura</a></li>
+          <li><a href="secretarias.html">Secretarias</a></li>
+          <li><a href="ouvidoria.html">Ouvidoria</a></li>
+          <li><a href="https://transparencia.miguelpereira.rj.gov.br/">Transparência</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="https://trb.pmmp.rj.gov.br/trb5/form.jsp?sys=TR2&action=openform&formID=8872">IPTU</a></li>
+          <li><a href="https://miguelpereirarj.webiss.com.br/">Nota Fiscal</a></li>
+          <li><a href="https://psp.pmmp.rj.gov.br/portal/form.jsp?sys=PSP&action=openform&formID=8274">Portal do Servidor</a></li>
+          <li><a href="comunicados.html">Notícias</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Turismo</h4>
+        <ul>
+          <li><a href="gastronomia.html">Gastronomia</a></li>
+          <li><a href="hospedagem.html">Hospedagem</a></li>
+          <li><a href="tur.html">Pontos Turísticos</a></li>
+          <li><a href="eventos.html">Eventos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Contato</h4>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            Centro, Miguel Pereira/RJ
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10z"/>
+            </svg>
+            ouvidoria@mp.rj.gov.br
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Prefeitura Municipal de Miguel Pereira. Todos os direitos reservados.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem;">Este site está em conformidade com a LGPD - Lei nº 13.709/2018</p>
+    </div>
+  </footer>
+
+  <script>
+    // ======================
+    // SCRIPTS DO CARROSSEL PRINCIPAL
+    // ======================
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const slider = document.getElementById('slider');
+    const dotsContainer = document.getElementById('dots');
+
+    if (slides.length && dotsContainer) {
+      slides.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        dot.onclick = () => goToSlide(index);
+        dotsContainer.appendChild(dot);
+      });
+      const dots = document.querySelectorAll('.dot');
+      if (dots[0]) dots[0].classList.add('active');
+
+      function updateSlide() {
+        slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+      }
+
+      function moveSlide(direction) {
+        currentSlide = (currentSlide + direction + slides.length) % slides.length;
+        updateSlide();
+      }
+
+      function goToSlide(index) {
+        currentSlide = index;
+        updateSlide();
+      }
+
+      window.moveSlide = moveSlide;
+      window.goToSlide = goToSlide;
+
+      setInterval(() => moveSlide(1), 6000);
+    }
+
+    // ======================
+    // HEADER FIXO COM COLLAPSE AO SCROLL
+    // ======================
+    const fixedHeader = document.getElementById('fixedHeader');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', function() {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 150) {
+        fixedHeader.classList.add('collapsed');
+        document.body.style.paddingTop = '100px';
+      } else {
+        fixedHeader.classList.remove('collapsed');
+        document.body.style.paddingTop = '0';
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // ======================
+    // SISTEMA DE ACESSIBILIDADE
+    // ======================
+    let fontSizeLevel = 0;
+    let highContrastEnabled = false;
+    const accessibilityBadge = document.getElementById('accessibilityBadge');
+
+    function toggleAccessibilityPanel() {
+      const panel = document.getElementById('accessibilityPanel');
+      if (panel) panel.classList.toggle('active');
+    }
+
+    function toggleHighContrast() {
+      highContrastEnabled = !highContrastEnabled;
+      const option = document.getElementById('highContrastOption');
+      
+      if (highContrastEnabled) {
+        document.body.classList.add('high-contrast');
+        if (option) option.classList.add('active');
+        updateBadge('C');
+      } else {
+        document.body.classList.remove('high-contrast');
+        if (option) option.classList.remove('active');
+        updateBadge();
+      }
+      
+      localStorage.setItem('highContrast', highContrastEnabled);
+    }
+
+    function increaseFontSize() {
+      if (fontSizeLevel < 2) {
+        fontSizeLevel++;
+        applyFontSize();
+      }
+    }
+
+    function decreaseFontSize() {
+      if (fontSizeLevel > 0) {
+        fontSizeLevel--;
+        applyFontSize();
+      }
+    }
+
+    function applyFontSize() {
+      const root = document.documentElement;
+      const increaseOption = document.getElementById('increaseFontOption');
+      const decreaseOption = document.getElementById('decreaseFontOption');
+      
+      if (fontSizeLevel === 0) {
+        root.style.setProperty('--font-size-base', '100%');
+        if (increaseOption) increaseOption.classList.remove('active');
+        if (decreaseOption) decreaseOption.classList.remove('active');
+        updateBadge();
+      } else if (fontSizeLevel === 1) {
+        root.style.setProperty('--font-size-base', '120%');
+        if (increaseOption) increaseOption.classList.add('active');
+        if (decreaseOption) decreaseOption.classList.remove('active');
+        updateBadge('A+');
+      } else if (fontSizeLevel === 2) {
+        root.style.setProperty('--font-size-base', '150%');
+        if (increaseOption) increaseOption.classList.add('active');
+        if (decreaseOption) decreaseOption.classList.add('active');
+        updateBadge('A++');
+      }
+      
+      localStorage.setItem('fontSizeLevel', fontSizeLevel);
+    }
+
+    function resetAccessibility() {
+      fontSizeLevel = 0;
+      highContrastEnabled = false;
+      
+      document.body.classList.remove('high-contrast');
+      const contrastOption = document.getElementById('highContrastOption');
+      if (contrastOption) contrastOption.classList.remove('active');
+      
+      const root = document.documentElement;
+      root.style.setProperty('--font-size-base', '100%');
+      const increaseOption = document.getElementById('increaseFontOption');
+      const decreaseOption = document.getElementById('decreaseFontOption');
+      if (increaseOption) increaseOption.classList.remove('active');
+      if (decreaseOption) decreaseOption.classList.remove('active');
+      
+      updateBadge();
+      
+      localStorage.removeItem('fontSizeLevel');
+      localStorage.removeItem('highContrast');
+    }
+
+    function activateScreenReader() {
+      alert('Recurso de leitor de tela ativado. Para melhor experiência, utilize softwares especializados como NVDA, JAWS ou VoiceOver.');
+      const mainContent = document.getElementById('main-content');
+      if (mainContent) {
+        mainContent.setAttribute('tabindex', '-1');
+        mainContent.focus();
+      }
+    }
+
+    function updateBadge(text = 'A') {
+      if (accessibilityBadge) {
+        accessibilityBadge.textContent = text;
+        accessibilityBadge.style.display = (fontSizeLevel > 0 || highContrastEnabled) ? 'flex' : 'none';
+      }
+    }
+
+    function loadAccessibilitySettings() {
+      const savedFontSize = localStorage.getItem('fontSizeLevel');
+      if (savedFontSize !== null) {
+        fontSizeLevel = parseInt(savedFontSize);
+        applyFontSize();
+      }
+      
+      const savedContrast = localStorage.getItem('highContrast');
+      if (savedContrast === 'true') {
+        highContrastEnabled = true;
+        document.body.classList.add('high-contrast');
+        const contrastOption = document.getElementById('highContrastOption');
+        if (contrastOption) contrastOption.classList.add('active');
+      }
+      
+      updateBadge();
+    }
+
+    window.toggleAccessibilityPanel = toggleAccessibilityPanel;
+    window.toggleHighContrast = toggleHighContrast;
+    window.increaseFontSize = increaseFontSize;
+    window.decreaseFontSize = decreaseFontSize;
+    window.resetAccessibility = resetAccessibility;
+    window.activateScreenReader = activateScreenReader;
+
+    // Event listeners para acessibilidade
+    document.addEventListener('click', function(event) {
+      const panel = document.getElementById('accessibilityPanel');
+      const toggle = document.querySelector('.accessibility-toggle');
+      
+      if (panel && panel.classList.contains('active') && 
+          !panel.contains(event.target) && 
+          toggle && !toggle.contains(event.target)) {
+        panel.classList.remove('active');
+      }
+    });
+
+    // Teclas de atalho
+    document.addEventListener('keydown', function(event) {
+      if (event.altKey) {
+        switch(event.key) {
+          case '1':
+            event.preventDefault();
+            const mainContent = document.getElementById('main-content');
+            if (mainContent) {
+              mainContent.scrollIntoView({ behavior: 'smooth' });
+              mainContent.focus();
+            }
+            break;
+          case '2':
+            event.preventDefault();
+            toggleAccessibilityPanel();
+            break;
+          case 'c':
+            event.preventDefault();
+            toggleHighContrast();
+            break;
+          case '+':
+          case '=':
+            event.preventDefault();
+            increaseFontSize();
+            break;
+          case '-':
+            event.preventDefault();
+            decreaseFontSize();
+            break;
+          case '0':
+            event.preventDefault();
+            resetAccessibility();
+            break;
+        }
+      }
+    });
+
+    // Foco visível para navegação por teclado
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Tab') {
+        document.body.classList.add('keyboard-navigation');
+      }
+    });
+
+    document.addEventListener('click', function() {
+      document.body.classList.remove('keyboard-navigation');
+    });
+
+    // Estilo para foco visível
+    const style = document.createElement('style');
+    style.textContent = `
+      .keyboard-navigation *:focus {
+        outline: 3px solid var(--accent-start) !important;
+        outline-offset: 2px !important;
+        box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.3) !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Carregar configurações de acessibilidade
+    window.addEventListener('DOMContentLoaded', loadAccessibilitySettings);
+
+    // Prevenir que links sem href causem recarregamento
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', (e) => e.preventDefault());
+    });
+  </script>
+</body>
+</html>

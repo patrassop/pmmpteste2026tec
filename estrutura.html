@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estrutura Organizacional - Prefeitura Municipal de Miguel Pereira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-dark: #001f3f;
+      --primary-light: #004080;
+      --accent: #FF6600;
+      --accent-light: #FF8C00;
+      --light: #FFFFFF;
+      --light-gray: #F8F9FA;
+      --gray: #6C757D;
+      --dark: #212529;
+      --success: #28A745;
+      --info: #17A2B8;
+      --gradient-primary: linear-gradient(135deg, #001f3f 0%, #002b5c 30%, #003366 50%, #004080 70%, #001f3f 100%);
+      --gradient-accent: linear-gradient(135deg, #FF6600, #FF8C00);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: var(--dark);
+      background-color: var(--light);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--gradient-primary);
+      color: var(--light);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-central {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-img {
+      height: 100px;
+      width: auto;
+      max-width: 100%;
+      transition: all 0.4s ease;
+      filter: drop-shadow(0 4px 12px rgba(255, 102, 0, 0.4));
+      border-radius: 10px;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 8px 20px rgba(255, 102, 0, 0.6));
+    }
+
+    .header-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      text-align: center;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 0.5rem;
+    }
+
+    .header-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #d0e8ff;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* NAVEGAÇÃO */
+    nav {
+      background: linear-gradient(to right, #e8ecef, #f5f7fa, #e8ecef);
+      padding: 0.8rem 5%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      margin-bottom: 0;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      background-color: rgba(255, 102, 0, 0.1);
+    }
+
+    .nav-links a i {
+      font-size: 1.1rem;
+    }
+
+    .nav-webmail {
+      background: var(--gradient-accent);
+      color: var(--light) !important;
+      border-radius: 30px;
+      padding: 0.6rem 1.5rem !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+      transition: all 0.3s ease;
+      border: 2px solid var(--light);
+    }
+
+    .nav-webmail:hover {
+      background: linear-gradient(135deg, #ff7f00, #ff9900) !important;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(255, 102, 0, 0.4);
+    }
+
+    /* BANNER */
+    .page-banner {
+      background: linear-gradient(rgba(0, 31, 63, 0.85), rgba(0, 43, 92, 0.85)), 
+                  url('imagens/estrutura-banner.jpg') center/cover no-repeat;
+      height: 40vh;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--light);
+      padding: 2rem 5%;
+      position: relative;
+    }
+
+    .banner-content {
+      max-width: 1000px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .banner-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      line-height: 1.2;
+    }
+
+    .banner-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 1.5rem;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .banner-badge i {
+      font-size: 1.5rem;
+    }
+
+    .banner-badge span {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    .main-content {
+      padding: 4rem 5%;
+      background-color: var(--light);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* SEÇÃO DA LEI */
+    .law-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+      border-radius: 15px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--accent);
+    }
+
+    .law-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .law-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--gradient-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .law-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.2rem;
+      color: var(--primary);
+    }
+
+    .law-details {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .law-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .law-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .law-label {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .law-value {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .law-description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      text-align: justify;
+    }
+
+    .law-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--gradient-accent);
+      color: var(--light);
+      text-decoration: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .law-download:hover {
+      background: linear-gradient(135deg, #ff7f00, #ff9900);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(255, 102, 0, 0.3);
+      gap: 1.2rem;
+    }
+
+    /* ESTRUTURA ORGANIZACIONAL */
+    .structure-section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-accent);
+      border-radius: 2px;
+    }
+
+    .structure-intro {
+      font-size: 1.2rem;
+      color: var(--gray);
+      max-width: 900px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    /* ORGANOGRAMA */
+    .org-chart {
+      position: relative;
+      margin: 3rem 0;
+      overflow-x: auto;
+      padding: 2rem 0;
+    }
+
+    .org-level {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .org-level:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      bottom: -2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 2rem;
+      background-color: var(--primary-light);
+    }
+
+    .org-node {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      min-width: 280px;
+      max-width: 350px;
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--accent);
+      position: relative;
+    }
+
+    .org-node:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .node-main {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      color: var(--light);
+      border-top: 5px solid var(--accent-light);
+    }
+
+    .node-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .node-subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+
+    .node-role {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray);
+    }
+
+    .node-main .node-role {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* SECRETARIAS - ESTILO SIMPLIFICADO */
+    .secretariats-container {
+      margin-top: 3rem;
+    }
+
+    .secretariats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .secretariat-card-simple {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      cursor: pointer;
+    }
+
+    .secretariat-card-simple:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-left: 4px solid var(--accent-light);
+    }
+
+    .secretariat-icon-simple {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .secretariat-name-simple {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    /* CONTATO */
+    .contact-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+      border-radius: 15px;
+      padding: 3rem;
+      margin-top: 4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .contact-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+      font-size: 1.5rem;
+    }
+
+    .contact-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .contact-info p {
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .contact-info i {
+      color: var(--accent);
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background: linear-gradient(rgba(12, 45, 92, 0.9), rgba(12, 45, 92, 0.95)), 
+                  url('imagens/lago-javary-fundo.jpg') center/cover no-repeat;
+      color: var(--light);
+      padding: 4rem 5% 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+      z-index: 1;
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 992px) {
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      width: 150px;
+      height: auto;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .footer-slogan {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #d0e8ff;
+      line-height: 1.4;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-column h4 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--light);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-column h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-column a {
+      color: #d0e8ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-column a:hover {
+      color: var(--accent);
+      transform: translateX(5px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 2rem;
+      color: #a0c8ff;
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 992px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .nav-links {
+        justify-content: center;
+      }
+      
+      .page-banner {
+        height: 30vh;
+        min-height: 250px;
+      }
+      
+      .law-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+      
+      .law-title {
+        font-size: 1.8rem;
+      }
+      
+      .secretariats-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-banner {
+        height: 25vh;
+        min-height: 200px;
+      }
+      
+      .banner-title {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .law-section, .contact-section {
+        padding: 2rem;
+      }
+      
+      .secretariats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      
+      .page-banner {
+        height: 20vh;
+        min-height: 180px;
+      }
+      
+      .banner-title {
+        font-size: 1.6rem;
+      }
+      
+      .section-title {
+        font-size: 1.6rem;
+      }
+      
+      .secretariats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .secretariat-card-simple {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-central">
+      <a href="index.html" class="logo-link">
+
+      <img src="imagens/logo2.png" alt="Brasão do Município de Miguel Pereira" class="logo-img">
+    </div>
+    
+    <div class="header-title">
+      Prefeitura Municipal de Miguel Pereira
+    </div>
+    
+    <div class="header-subtitle">
+      O 3º Melhor Clima do Mundo!
+    </div>
+  </header>
+
+  <!-- NAVEGAÇÃO -->
+  <nav>
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+        <li><a href="lgpd.html"><i class="fas fa-shield-alt"></i> LGPD</a></li>
+        <li><a href="estrutura.html" class="active"><i class="fas fa-sitemap"></i> Estrutura Organizacional</a></li>
+        <li><a href="transparencia.html"><i class="fas fa-chart-bar"></i> Transparência</a></li>
+        <li><a href="ouvidoria.html"><i class="fas fa-headset"></i> Ouvidoria</a></li>
+      </ul>
+      
+      <a href="https://webmail.miguelpereira.rj.gov.br/" class="nav-webmail">
+        <i class="fas fa-envelope"></i> WebMail
+      </a>
+    </div>
+  </nav>
+
+  <!-- BANNER -->
+  <section class="page-banner">
+    <div class="banner-content">
+      <h1 class="banner-title">Estrutura Organizacional</h1>
+      <p class="banner-subtitle">Conheça a organização administrativa da Prefeitura Municipal</p>
+      <div class="banner-badge">
+        <i class="fas fa-balance-scale"></i>
+        <span>Lei Complementar N° 343/2022</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- SEÇÃO DA LEI -->
+      <section class="law-section">
+        <div class="law-header">
+          <div class="law-icon">
+            <i class="fas fa-gavel"></i>
+          </div>
+          <h2 class="law-title">Lei Complementar N° 343/2022</h2>
+        </div>
+        
+        <div class="law-details">
+          <div class="law-info">
+            <div class="law-item">
+              <span class="law-label">Número da Lei:</span>
+              <span class="law-value">Lei Complementar N° 343</span>
+            </div>
+            
+            <div class="law-item">
+              <span class="law-label">Data de Publicação:</span>
+              <span class="law-value">13 de Janeiro de 2022</span>
+            </div>
+            
+            <div class="law-item">
+              <span class="law-label">Anexo:</span>
+              <span class="law-value">Anexo I - Estrutura Organizacional</span>
+            </div>
+          </div>
+          
+          <p class="law-description">
+            Esta Lei Complementar estabelece a estrutura organizacional da Prefeitura Municipal de Miguel Pereira,
+            definindo as competências, atribuições e relações hierárquicas entre os órgãos e entidades da administração
+            municipal. A estrutura foi planejada para otimizar a gestão pública, garantir a transparência administrativa
+            e melhor atender às necessidades da população miguelense.
+          </p>
+          
+          <button class="law-download" onclick="window.open('estrutura.pdf', '_blank')">
+            <i class="fas fa-download"></i> Baixar Lei Completa (PDF)
+          </button>
+        </div>
+      </section>
+
+      <!-- ESTRUTURA ORGANIZACIONAL -->
+      <section class="structure-section">
+        <h2 class="section-title">Organograma da Prefeitura</h2>
+        
+        <p class="structure-intro">
+          A estrutura organizacional da Prefeitura Municipal de Miguel Pereira está dividida em órgãos de administração
+          direta e indireta, seguindo os princípios da legalidade, impessoalidade, moralidade, publicidade e eficiência.
+          Conheça abaixo a hierarquia e as principais secretarias municipais.
+        </p>
+        
+        <!-- ORGANOGRAMA -->
+        <div class="org-chart">
+          <!-- NÍVEL 1: PREFEITO -->
+          <div class="org-level">
+            <div class="org-node node-main">
+              <div class="node-title">Prefeito Municipal</div>
+              <div class="node-subtitle">Chefe do Poder Executivo</div>
+              <div class="node-role">Representante máximo do município</div>
+            </div>
+          </div>
+          
+          <!-- NÍVEL 2: VICE-PREFEITO -->
+          <div class="org-level">
+            <div class="org-node">
+              <div class="node-title">Vice-Prefeito</div>
+              <div class="node-subtitle">Substituto legal do Prefeito</div>
+              <div class="node-role">Auxiliar direto do Prefeito</div>
+            </div>
+          </div>
+          
+          <!-- NÍVEL 3: GABINETE -->
+          <div class="org-level">
+            <div class="org-node">
+              <div class="node-title">Gabinete do Prefeito</div>
+              <div class="node-subtitle">Assessoria direta</div>
+              <div class="node-role">Coordenação estratégica</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- SECRETARIAS MUNICIPAIS -->
+        <h2 class="section-title" style="margin-top: 4rem;">Secretarias Municipais</h2>
+        
+        <div class="secretariats-container">
+          <div class="secretariats-grid">
+            
+            <!-- SECRETARIA DE ADMINISTRAÇÃO -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-building"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Administração
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE SAÚDE -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-heartbeat"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Saúde
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE EDUCAÇÃO -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Educação
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE OBRAS -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-hard-hat"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Obras
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE MEIO AMBIENTE -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-leaf"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Meio Ambiente
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE ASSISTÊNCIA SOCIAL -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-hands-helping"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Assistência Social
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE FINANÇAS -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Finanças
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE TRANSPORTE -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-bus"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Transporte
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE CULTURA -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-theater-masks"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Cultura
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE ESPORTE -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-running"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Esporte e Lazer
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE TURISMO -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-umbrella-beach"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Turismo
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE DESENVOLVIMENTO ECONÔMICO -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-chart-pie"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Desenvolvimento Econômico
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE AGRICULTURA -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-tractor"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Agricultura
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE HABITAÇÃO -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-home"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Habitação
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE PLANEJAMENTO -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-project-diagram"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Planejamento
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE TECNOLOGIA -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-laptop-code"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Tecnologia da Informação
+              </div>
+            </div>
+            
+            <!-- SECRETARIA DE COMUNICAÇÃO -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-bullhorn"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Secretaria Municipal de Comunicação
+              </div>
+            </div>
+            
+            <!-- CONTROLADORIA GERAL -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-search-dollar"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Controladoria Geral do Município
+              </div>
+            </div>
+            
+            <!-- PROCURADORIA GERAL -->
+            <div class="secretariat-card-simple">
+              <div class="secretariat-icon-simple">
+                <i class="fas fa-balance-scale-left"></i>
+              </div>
+              <div class="secretariat-name-simple">
+                Procuradoria Geral do Município
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section class="contact-section">
+        <h2 class="section-title">Contato e Localização</h2>
+        
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-header">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <h3 class="contact-title">Endereço</h3>
+            </div>
+            
+            <div class="contact-info">
+              <p>
+                <i class="fas fa-building"></i>
+                <span>Rua Prefeito Manoel Guilherme Barbosa, 375<br>
+                Centro - Miguel Pereira/RJ<br>
+                CEP: 26.900-000</span>
+              </p>
+            </div>
+          </div>
+          
+          <div class="contact-card">
+            <div class="contact-header">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <h3 class="contact-title">Telefones</h3>
+            </div>
+            
+            <div class="contact-info">
+              <p>
+                <i class="fas fa-phone-alt"></i>
+                <span><strong>Telefone Principal:</strong><br>
+                (24) 2483-9202</span>
+              </p>
+              
+              <p>
+                <i class="fas fa-fax"></i>
+                <span><strong>Fax:</strong><br>
+                (24) 2484-9600</span>
+              </p>
+            </div>
+          </div>
+          
+          <div class="contact-card">
+            <div class="contact-header">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <h3 class="contact-title">E-mail</h3>
+            </div>
+            
+            <div class="contact-info">
+              <p>
+                <i class="fas fa-at"></i>
+                <span><strong>E-mail Institucional:</strong><br>
+                miguelpereira@pmmp.rj.gov.br</span>
+              </p>
+              
+              <p>
+                <i class="fas fa-inbox"></i>
+                <span><strong>Ouvidoria:</strong><br>
+                ouvidoria@miguelpereira.rj.gov.br</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-logo-section">
+          <img src="imagens/logo2.png" alt="Brasão de Miguel Pereira" class="footer-logo">
+          <div class="footer-slogan">
+            Miguel Pereira<br>
+            O 3º Melhor Clima do Mundo!
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Prefeitura</h4>
+            <ul>
+              <li><a href="estrutura.html"><i class="fas fa-chevron-right"></i> Estrutura Organizacional</a></li>
+              <li><a href="transparencia.html"><i class="fas fa-chevron-right"></i> Portal da Transparência</a></li>
+              <li><a href="licitacoes.html"><i class="fas fa-chevron-right"></i> Licitações e Editais</a></li>
+              <li><a href="diario-oficial.html"><i class="fas fa-chevron-right"></i> Diário Oficial</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Serviços</h4>
+            <ul>
+              <li><a href="servicos.html"><i class="fas fa-chevron-right"></i> Serviços Online</a></li>
+              <li><a href="iptu.html"><i class="fas fa-chevron-right"></i> Consulta IPTU</a></li>
+              <li><a href="ouvidoria.html"><i class="fas fa-chevron-right"></i> Ouvidoria</a></li>
+              <li><a href="fale-conosco.html"><i class="fas fa-chevron-right"></i> Fale Conosco</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Legislação</h4>
+            <ul>
+              <li><a href="lgpd.html"><i class="fas fa-chevron-right"></i> LGPD</a></li>
+              <li><a href="lei-organica.html"><i class="fas fa-chevron-right"></i> Lei Orgânica</a></li>
+              <li><a href="leis-municipais.html"><i class="fas fa-chevron-right"></i> Leis Municipais</a></li>
+              <li><a href="transparencia.html"><i class="fas fa-chevron-right"></i> Dados Abertos</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2026 Prefeitura Municipal de Miguel Pereira - Todos os direitos reservados</p>
+        <p>Desenvolvido pela Secretaria Municipal de Tecnologia da Informação</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Atualizar ano no copyright
+    document.addEventListener('DOMContentLoaded', function() {
+      const copyrightElements = document.querySelectorAll('.footer-bottom p');
+      const currentYear = new Date().getFullYear();
+      
+      copyrightElements.forEach(element => {
+        element.innerHTML = element.innerHTML.replace('2026', currentYear);
+      });
+      
+      // Efeito de hover nos cards das secretarias
+      const secretariatCards = document.querySelectorAll('.secretariat-card-simple');
+      
+      secretariatCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+        });
+        
+        // Adicionar clique para expandir (pode ser implementado futuramente)
+        card.addEventListener('click', function() {
+          const secretariatName = this.querySelector('.secretariat-name-simple').textContent;
+          console.log(`Secretaria clicada: ${secretariatName}`);
+          // Aqui você pode implementar a lógica para mostrar mais informações
+        });
+      });
+      
+      // Animação de entrada dos elementos
+      const animateOnScroll = function() {
+        const elements = document.querySelectorAll('.secretariat-card-simple, .contact-card, .law-section, .org-node');
+        
+        elements.forEach((element, index) => {
+          const elementPosition = element.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.2;
+          
+          if (elementPosition < screenPosition) {
+            setTimeout(() => {
+              element.style.opacity = '1';
+              element.style.transform = 'translateY(0)';
+            }, index * 50);
+          }
+        });
+      };
+      
+      // Configurar animação inicial
+      document.querySelectorAll('.secretariat-card-simple, .contact-card, .law-section, .org-node').forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(20px)';
+        element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      });
+      
+      // Executar animação ao carregar e ao rolar
+      window.addEventListener('load', animateOnScroll);
+      window.addEventListener('scroll', animateOnScroll);
+    });
+  </script>
+</body>
+</html>

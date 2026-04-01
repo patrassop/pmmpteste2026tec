@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prefeitura de Miguel Pereira - Canal do Titular LGPD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-dark: #001f3f;
+      --primary-light: #004080;
+      --accent: #FF6600;
+      --accent-light: #FF8C00;
+      --success: #2E7D32;
+      --warning: #ED6C02;
+      --error: #D32F2F;
+      --light: #FFFFFF;
+      --light-gray: #F5F7FA;
+      --gray: #555;
+      --dark: #222;
+      --gradient-primary: linear-gradient(135deg, #001f3f 0%, #002b5c 30%, #003366 50%, #004080 70%, #001f3f 100%);
+      --gradient-accent: linear-gradient(135deg, #FF6600, #FF8C00);
+      --gradient-blue-light: linear-gradient(135deg, #e8f0fe, #d0e8ff);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: var(--dark);
+      background-color: var(--light);
+      line-height: 1.6;
+    }
+
+    /* CABEÇALHO IGUAL AO SITE PRINCIPAL */
+    header {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-central {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-img {
+      height: 120px;
+      width: auto;
+      max-width: 100%;
+      transition: all 0.4s ease;
+      filter: drop-shadow(0 4px 12px rgba(255,102,0,0.4));
+      border-radius: 14px;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 8px 20px rgba(255,102,0,0.6));
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      color: #d0e8ff;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+      opacity: 0.92;
+    }
+
+    /* HEADER UTILS - IGUAL AO SITE PRINCIPAL */
+    .header-utils {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      margin-top: 0.6rem;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .utils-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.5rem 0;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .utils-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .utils-item a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .utils-item a:hover {
+      color: var(--accent);
+    }
+
+    .utils-logo {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .utils-item:hover .utils-logo {
+      transform: scale(1.15);
+      filter: drop-shadow(0 0 10px rgba(255, 102, 0, 0.4));
+    }
+
+    .utils-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(1.1);
+      transition: all 0.3s ease;
+    }
+
+    .utils-item:hover .utils-logo img {
+      filter: brightness(1.3);
+    }
+
+    .utils-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .utils-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .utils-desc {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      text-align: left;
+      margin-top: 0.1rem;
+    }
+
+    /* NAVEGAÇÃO IGUAL AO SITE PRINCIPAL */
+    nav {
+      background: linear-gradient(to right, #e8ecef, #f5f7fa, #e8ecef);
+      padding: 0.9rem 5%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      margin-bottom: 0;
+      position: relative;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      margin: 0;
+      align-items: center;
+    }
+
+    nav li {
+      position: relative;
+    }
+
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.5rem 0.8rem;
+      transition: all 0.3s ease;
+      position: relative;
+      display: block;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      left: 50%;
+      background: var(--accent);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover { color: var(--accent); }
+    nav a:hover::after { width: 70%; }
+
+    .nav-webmail {
+      background: var(--gradient-accent);
+      color: white !important;
+      border-radius: 30px;
+      padding: 0.7rem 1.8rem !important;
+      margin-left: 1rem;
+      box-shadow: 0 4px 15px rgba(255,102,0,0.3);
+      animation: pulse-webmail 2s infinite;
+      font-weight: 700 !important;
+      border: 2px solid white;
+    }
+
+    .nav-webmail:hover {
+      background: linear-gradient(135deg, #ff7f00, #ff9900) !important;
+      transform: translateY(-3px) !important;
+      box-shadow: 0 6px 20px rgba(255,102,0,0.5) !important;
+      color: white !important;
+    }
+
+    .nav-webmail::after {
+      display: none !important;
+    }
+
+    @keyframes pulse-webmail {
+      0% { box-shadow: 0 4px 15px rgba(255,102,0,0.3); }
+      50% { box-shadow: 0 4px 20px rgba(255,102,0,0.5); }
+      100% { box-shadow: 0 4px 15px rgba(255,102,0,0.3); }
+    }
+
+    .nav-webmail svg {
+      width: 20px;
+      height: 20px;
+      fill: white !important;
+      margin-right: 0.5rem;
+    }
+
+    /* BANNER DA PÁGINA */
+    .page-banner {
+      background: linear-gradient(rgba(0, 31, 63, 0.9), rgba(0, 43, 92, 0.9)), 
+                  url('imagens/lgpd-banner.jpg') center/cover no-repeat;
+      height: 50vh;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 2rem 5%;
+      position: relative;
+    }
+
+    .page-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gradient-accent);
+    }
+
+    .banner-content {
+      max-width: 800px;
+      z-index: 2;
+    }
+
+    .banner-content h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .banner-content p {
+      font-size: 1.4rem;
+      opacity: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    .main-content {
+      padding: 4rem 5%;
+      background: var(--light-gray);
+    }
+
+    .content-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    @media (max-width: 1100px) {
+      .content-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SEÇÃO DO FORMULÁRIO */
+    .form-section {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      border-top: 5px solid var(--accent);
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--accent);
+    }
+
+    .form-intro {
+      color: var(--gray);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    /* FORMULÁRIO */
+    .lgpd-form {
+      margin-top: 2rem;
+    }
+
+    .form-step {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .form-step:last-child {
+      border-bottom: none;
+    }
+
+    .step-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .step-title span {
+      background: var(--gradient-accent);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .form-group label .required {
+      color: var(--error);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 1rem;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .radio-option:hover {
+      border-color: var(--accent);
+      background: rgba(255, 102, 0, 0.05);
+    }
+
+    .radio-option input[type="radio"] {
+      width: auto;
+      margin-top: 0.2rem;
+    }
+
+    .radio-label {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .radio-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .radio-description {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .form-help {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    .file-upload {
+      border: 2px dashed #ddd;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .file-upload:hover {
+      border-color: var(--accent);
+      background: rgba(255, 102, 0, 0.05);
+    }
+
+    .file-upload input {
+      display: none;
+    }
+
+    .file-upload-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      color: var(--gray);
+      cursor: pointer;
+    }
+
+    .file-upload-label svg {
+      width: 48px;
+      height: 48px;
+      fill: #ddd;
+      transition: fill 0.3s ease;
+    }
+
+    .file-upload:hover .file-upload-label svg {
+      fill: var(--accent);
+    }
+
+    .file-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem;
+      background: var(--light-gray);
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .file-item button {
+      background: none;
+      border: none;
+      color: var(--error);
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+    }
+
+    /* CHECKBOX DE CONSENTIMENTO */
+    .consent-group {
+      background: var(--light-gray);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+
+    .consent-checkbox {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .consent-text {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .consent-text a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .consent-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* BOTÕES */
+    .form-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      min-width: 160px;
+    }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ff7f00, #ff9900);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 102, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* SEÇÃO DE INFORMAÇÕES */
+    .info-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    /* DPO CARD */
+    .dpo-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      border-top: 5px solid var(--primary);
+    }
+
+    .dpo-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .dpo-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-blue-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dpo-icon svg {
+      width: 30px;
+      height: 30px;
+      fill: var(--primary);
+    }
+
+    .dpo-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-item svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+
+    .contact-details {
+      flex: 1;
+    }
+
+    .contact-type {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-value {
+      color: var(--gray);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 102, 0, 0.1);
+    }
+
+    /* CONTINGÊNCIA */
+    .contingency-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      border-top: 5px solid var(--warning);
+    }
+
+    .contingency-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: rgba(237, 108, 2, 0.1);
+      border-left: 4px solid var(--warning);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+    }
+
+    .contingency-alert svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--warning);
+      flex-shrink: 0;
+    }
+
+    .contingency-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contingency-step {
+      display: flex;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--light-gray);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .contingency-step:hover {
+      transform: translateX(5px);
+      background: #e8f0fe;
+    }
+
+    .step-number {
+      background: var(--warning);
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-content p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* FAQ */
+    .faq-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      border-top: 5px solid var(--success);
+    }
+
+    .faq-item {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 1.5rem;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .faq-question {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      color: var(--gray);
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-answer.open {
+      max-height: 500px;
+      margin-top: 1rem;
+    }
+
+    /* MODAL DE CONFIRMAÇÃO */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      max-width: 500px;
+      width: 90%;
+      position: relative;
+      animation: slideUp 0.3s ease;
+      text-align: center;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--gradient-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+    }
+
+    .modal-icon svg {
+      width: 40px;
+      height: 40px;
+      fill: white;
+    }
+
+    .modal h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .modal p {
+      color: var(--gray);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--gray);
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .close-modal:hover {
+      background: var(--light-gray);
+    }
+
+    /* STATUS BAR */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .status-bar::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #eee;
+      z-index: 1;
+    }
+
+    .status-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .status-step.active .step-circle {
+      background: var(--gradient-accent);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+    }
+
+    .status-step.completed .step-circle {
+      background: var(--success);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 0.9rem;
+      color: var(--gray);
+      text-align: center;
+    }
+
+    .status-step.active .step-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* RODAPÉ IGUAL AO SITE PRINCIPAL */
+    footer {
+      background: 
+        linear-gradient(rgba(12, 45, 92, 0.85), rgba(12, 45, 92, 0.9)),
+        url('imagens/lago-javary-fundo.jpg') center/cover no-repeat;
+      color: white;
+      padding: 5rem 5% 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+      z-index: 1;
+    }
+
+    footer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg, 
+        rgba(0, 31, 63, 0.9) 0%, 
+        rgba(0, 43, 92, 0.85) 30%, 
+        rgba(0, 51, 102, 0.8) 50%, 
+        rgba(0, 64, 128, 0.85) 70%, 
+        rgba(0, 31, 63, 0.9) 100%
+      );
+      z-index: 0;
+    }
+
+    .footer-top,
+    .social-section,
+    .lgpd-info,
+    footer > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      max-width: 1400px;
+      margin: 0 auto 4rem;
+      align-items: start;
+    }
+
+    .footer-logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding-right: 2rem;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .footer-logo {
+      width: 180px;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+      transition: all 0.4s ease;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px;
+      backdrop-filter: blur(5px);
+    }
+
+    .footer-logo:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 6px 18px rgba(255,102,0,0.5));
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-slogan {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      text-align: center;
+      color: #d0e8ff;
+      line-height: 1.4;
+      max-width: 250px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .footer-map {
+      margin-top: 2rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      position: relative;
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+
+    .footer-map iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+      display: block;
+    }
+
+    .map-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, rgba(12, 45, 92, 0.3), rgba(12, 45, 92, 0.5));
+      pointer-events: none;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+
+    .footer-column h4 {
+      font-size: 1.5rem;
+      margin-bottom: 1.8rem;
+      color: white;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 0.8rem;
+    }
+
+    .footer-column h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 1rem;
+    }
+
+    .footer-column a {
+      color: #e0e0e0;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .footer-column a:hover {
+      color: var(--accent);
+      transform: translateX(5px);
+      text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+    }
+
+    .footer-column a::before {
+      content: '→';
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .footer-column a:hover::before {
+      opacity: 1;
+    }
+
+    .footer-column .contact-info {
+      color: #e0e0e0;
+      line-height: 1.8;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .footer-column .contact-info svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      margin-right: 0.7rem;
+      vertical-align: middle;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+    }
+
+    .social-section {
+      text-align: center;
+      padding: 3rem 0;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      margin: 2rem 0;
+    }
+
+    .social-title {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: white;
+      font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .social-icon:hover {
+      background: var(--accent);
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 25px rgba(255,102,0,0.4);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .lgpd-info {
+      text-align: center;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .lgpd-info p {
+      color: #d0e8ff;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .lgpd-info strong {
+      color: white;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .lgpd-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .lgpd-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(5px);
+    }
+
+    .lgpd-links a:hover {
+      color: white;
+      background: rgba(255,102,0,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,102,0,0.3);
+    }
+
+    .copyright {
+      font-size: 0.95rem;
+      color: #a0c8ff;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* RESPONSIVIDADE - IGUAL AO SITE PRINCIPAL */
+    @media (max-width: 1100px) {
+      .header-utils {
+        gap: 2rem;
+      }
+      
+      .utils-logo {
+        width: 36px;
+        height: 36px;
+      }
+      
+      .utils-title {
+        font-size: 0.9rem;
+      }
+      
+      .utils-desc {
+        font-size: 0.7rem;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      
+      .footer-logo-section {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        padding-bottom: 3rem;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .page-banner {
+        height: 40vh;
+        min-height: 350px;
+      }
+
+      .banner-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .banner-content p {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-utils {
+        gap: 1.5rem;
+      }
+      
+      .utils-item {
+        gap: 0.6rem;
+      }
+      
+      .utils-logo {
+        width: 32px;
+        height: 32px;
+      }
+      
+      .utils-title {
+        font-size: 0.85rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+      
+      .nav-webmail {
+        margin-left: 0;
+        margin-top: 0.5rem;
+        padding: 0.5rem 1.2rem !important;
+        font-size: 0.9rem;
+      }
+
+      .form-section,
+      .dpo-card,
+      .contingency-card,
+      .faq-card {
+        padding: 2rem;
+      }
+
+      .form-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .status-bar {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .status-step {
+        flex: none;
+        width: calc(33.333% - 1rem);
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-utils {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+      
+      .utils-item {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+      }
+
+      .page-banner {
+        height: 35vh;
+        min-height: 300px;
+      }
+
+      .banner-content h1 {
+        font-size: 2rem;
+      }
+
+      .banner-content p {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .form-section,
+      .dpo-card,
+      .contingency-card,
+      .faq-card {
+        padding: 1.5rem;
+      }
+
+      .status-step {
+        width: calc(50% - 0.75rem);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO IGUAL AO SITE PRINCIPAL -->
+  <header>
+    <div class="logo-central">
+      <a href="index.html" class="logo-link">
+
+      <img src="imagens/logo2.png" alt="Brasão / Logo do Município de Miguel Pereira" class="logo-img">
+    </div>
+
+    <!-- HEADER UTILS IGUAL AO SITE PRINCIPAL -->
+    <div class="header-utils">
+      <!-- 1. Acesso à Informação -->
+      <div class="utils-item">
+        <a href="informacao.html">
+          <div class="utils-logo">
+            <img src="imagens/acesso.png" alt="Logo Acesso à Informação">
+          </div>
+          <div class="utils-text">
+            <span class="utils-title">Acesso à Informação</span>
+            <span class="utils-desc">Transparência pública</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 2. LGPD -->
+      <div class="utils-item">
+        <a href="lgpd.html">
+          <div class="utils-logo">
+            <img src="imagens/cadeado.png" alt="Logo LGPD">
+          </div>
+          <div class="utils-text">
+            <span class="utils-title">LGPD</span>
+            <span class="utils-desc">Proteção de dados</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 3. Portal da Transparência -->
+      <div class="utils-item">
+        <a href="https://transparencia.miguelpereira.rj.gov.br/">
+          <div class="utils-logo">
+            <img src="imagens/transp.png" alt="Logo Transparência">
+          </div>
+          <div class="utils-text">
+            <span class="utils-title">Portal da Transparência</span>
+            <span class="utils-desc">Dados abertos</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 4. RADAR DA TRANSPARÊNCIA -->
+      <div class="utils-item">
+        <a href="https://radardatransparencia.atricon.org.br/">
+          <div class="utils-logo">
+            <img src="imagens/radar.png" alt="Logo Radar da Transparência">
+          </div>
+          <div class="utils-text">
+            <span class="utils-title">Radar da Transparência</span>
+            <span class="utils-desc">Monitoramento em tempo real</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGAÇÃO IGUAL AO SITE PRINCIPAL -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="privacidade.html">Política de Privacidade</a></li>
+      <li><a href="lgpd.html">LGPD</a></li>
+      <li>
+        <a href="https://webmail.miguelpereira.rj.gov.br/" class="nav-webmail">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
+          </svg>
+          WebMail
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- BANNER DA PÁGINA -->
+  <section class="page-banner">
+    <div class="banner-content">
+      <h1>Canal do Titular LGPD</h1>
+      <p>Exercite seus direitos de proteção de dados pessoais</p>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content">
+    <div class="content-container">
+      
+      <!-- FORMULÁRIO -->
+      <section class="form-section">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Formulário de Exercício de Direitos
+        </h2>
+        
+        <p class="form-intro">
+          Preencha este formulário para exercer seus direitos previstos na Lei Geral de Proteção de Dados (LGPD). 
+          Seu pedido será analisado pela nossa equipe em até 15 dias úteis.
+        </p>
+
+        <!-- BARRA DE STATUS -->
+        <div class="status-bar">
+          <div class="status-step active" data-step="1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Identificação</div>
+          </div>
+          <div class="status-step" data-step="2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Solicitação</div>
+          </div>
+          <div class="status-step" data-step="3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Confirmação</div>
+          </div>
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <form id="lgpdForm" class="lgpd-form" novalidate>
+          
+          <!-- PASSO 1: IDENTIFICAÇÃO -->
+          <div class="form-step" id="step1">
+            <h3 class="step-title"><span>1</span> Dados Pessoais</h3>
+            
+            <div class="form-group">
+              <label for="fullName">Nome Completo <span class="required">*</span></label>
+              <input type="text" id="fullName" name="fullName" required placeholder="Digite seu nome completo">
+            </div>
+
+            <div class="form-group">
+              <label for="cpf">CPF <span class="required">*</span></label>
+              <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00" maxlength="14">
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail <span class="required">*</span></label>
+              <input type="email" id="email" name="email" required placeholder="seu@email.com">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Telefone <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" required placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                Próximo
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="white"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PASSO 2: SOLICITAÇÃO -->
+          <div class="form-step" id="step2" style="display: none;">
+            <h3 class="step-title"><span>2</span> Tipo de Solicitação</h3>
+            
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="requestType" value="access" required>
+                <div class="radio-label">
+                  <div class="radio-title">Acesso aos Dados</div>
+                  <div class="radio-description">
+                    Solicitar confirmação da existência de tratamento e acesso aos seus dados pessoais.
+                  </div>
+                </div>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="requestType" value="correction">
+                <div class="radio-label">
+                  <div class="radio-title">Correção de Dados</div>
+                  <div class="radio-description">
+                    Solicitar correção de dados incompletos, inexatos ou desatualizados.
+                  </div>
+                </div>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="requestType" value="deletion">
+                <div class="radio-label">
+                  <div class="radio-title">Exclusão de Dados</div>
+                  <div class="radio-description">
+                    Solicitar exclusão de dados pessoais tratados com seu consentimento.
+                  </div>
+                </div>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="requestType" value="portability">
+                <div class="radio-label">
+                  <div class="radio-title">Portabilidade de Dados</div>
+                  <div class="radio-description">
+                    Solicitar a portabilidade dos dados a outro fornecedor de serviço.
+                  </div>
+                </div>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="requestType" value="revocation">
+                <div class="radio-label">
+                  <div class="radio-title">Revogação de Consentimento</div>
+                  <div class="radio-description">
+                    Solicitar a revogação do consentimento para tratamento de dados.
+                  </div>
+                </div>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="requestType" value="other">
+                <div class="radio-label">
+                  <div class="radio-title">Outros Direitos</div>
+                  <div class="radio-description">
+                    Exercer outros direitos previstos na LGPD (informação, explicação, etc.)
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Descrição da Solicitação <span class="required">*</span></label>
+              <textarea id="description" name="description" required placeholder="Descreva detalhadamente sua solicitação..."></textarea>
+              <div class="form-help">
+                Seja o mais específico possível. Informe quais dados você deseja acessar, corrigir ou excluir.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="additionalInfo">Informações Adicionais</label>
+              <textarea id="additionalInfo" name="additionalInfo" placeholder="Informações complementares que possam auxiliar na análise..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Anexos (Opcional)</label>
+              <div class="file-upload">
+                <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                <label for="fileInput" class="file-upload-label">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                  </svg>
+                  <span>Clique para anexar documentos comprobatórios</span>
+                  <small>PDF, JPG, PNG ou DOC (Máx. 10MB cada)</small>
+                </label>
+              </div>
+              <div class="file-list" id="fileList"></div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                </svg>
+                Voltar
+              </button>
+              <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                Próximo
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="white"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PASSO 3: CONFIRMAÇÃO -->
+          <div class="form-step" id="step3" style="display: none;">
+            <h3 class="step-title"><span>3</span> Confirmação e Envio</h3>
+            
+            <div class="consent-group">
+              <div class="consent-checkbox">
+                <input type="checkbox" id="consent" name="consent" required>
+                <label for="consent">Declaro que li e concordo com os termos abaixo</label>
+              </div>
+              
+              <div class="consent-text">
+                <p>Ao enviar este formulário, você concorda com o tratamento de seus dados pessoais pela Prefeitura Municipal de Miguel Pereira para os fins de análise e resposta à sua solicitação, conforme previsto na <a href="lgpd.html" target="_blank">Lei Geral de Proteção de Dados (LGPD)</a>.</p>
+                <p>Seus dados serão armazenados pelo período necessário para atendimento da solicitação e cumprimento de obrigações legais. Para mais informações, consulte nossa <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredContact">Forma Preferencial de Contato</label>
+              <select id="preferredContact" name="preferredContact">
+                <option value="email">E-mail</option>
+                <option value="phone">Telefone</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="letter">Carta Registrada</option>
+              </select>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                </svg>
+                Voltar
+              </button>
+              <button type="button" class="btn btn-primary" onclick="submitForm()">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="white"/>
+                </svg>
+                Enviar Solicitação
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- SEÇÃO DE INFORMAÇÕES -->
+      <div class="info-section">
+        
+        <!-- DPO CARD -->
+        <div class="dpo-card">
+          <div class="dpo-header">
+            <div class="dpo-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+            </div>
+            <h3 class="dpo-title">Encarregado de Proteção de Dados (DPO)</h3>
+          </div>
+          
+          <div class="contact-info">
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
+              </svg>
+              <div class="contact-details">
+                <div class="contact-type">E-mail do DPO</div>
+                <div class="contact-value" id="dpoEmail">tecnologia@miguelpereira.rj.gov.br</div>
+                <button class="copy-btn" onclick="copyToClipboard('dpoEmail')">Copiar</button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              <div class="contact-details">
+                <div class="contact-type">Telefone/WhatsApp</div>
+                <div class="contact-value" id="dpoPhone">(24) 99909-0321</div>
+                <button class="copy-btn" onclick="copyToClipboard('dpoPhone')">Copiar</button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+              </svg>
+              <div class="contact-details">
+                <div class="contact-type">Horário de Atendimento</div>
+                <div class="contact-value">Segunda a Sexta-feira, das 9h às 17h</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <div class="contact-details">
+                <div class="contact-type">Endereço para Correspondência</div>
+                <div class="contact-value" id="dpoAddress">
+                  Rua Prefeito Manoel Guilherme Barbosa, 375<br>
+                  Centro, Miguel Pereira/RJ<br>
+                  CEP: 26900-000
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('dpoAddress')">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTINGÊNCIA -->
+        <div class="contingency-card">
+          <h3 class="section-title">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+            </svg>
+            Contingência e Prazos
+          </h3>
+          
+          <div class="contingency-alert">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+            <div>
+              <strong>Importante:</strong> Em caso de indisponibilidade do formulário, utilize os canais alternativos de contato com o DPO.
+            </div>
+          </div>
+
+          <div class="contingency-steps">
+            <div class="contingency-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Prazo de Resposta</h4>
+                <p>Sua solicitação será analisada em até <strong>15 dias úteis</strong>. Casos complexos podem exigir prazo adicional.</p>
+              </div>
+            </div>
+
+            <div class="contingency-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Canais Alternativos</h4>
+                <p>Se o formulário estiver indisponível, entre em contato diretamente com o DPO via e-mail ou telefone.</p>
+              </div>
+            </div>
+
+            <div class="contingency-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Documentação</h4>
+                <p>Mantenha cópia de toda comunicação e número de protocolo para acompanhamento.</p>
+              </div>
+            </div>
+
+            <div class="contingency-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Recursos</h4>
+                <p>Caso não seja atendido, você pode recorrer à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-card">
+          <h3 class="section-title">
+            <svg viewBox="0 0 24 24">
+              <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/>
+            </svg>
+            Dúvidas Frequentes
+          </h3>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Quais documentos preciso enviar?
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </div>
+            <div class="faq-answer">
+              <p>Para solicitações de acesso, correção ou exclusão, é necessário enviar cópia do documento de identificação com foto (RG, CNH ou Passaporte) e comprovante de residência.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Posso solicitar dados de outra pessoa?
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </div>
+            <div class="faq-answer">
+              <p>Somente se você for representante legal (pais/responsáveis por menores, tutores, curadores) ou tiver procuração com poderes específicos para tal.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              E se não receber resposta no prazo?
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </div>
+            <div class="faq-answer">
+              <p>Após 15 dias úteis sem resposta, entre em contato novamente com o DPO informando o número do protocolo. Caso persista, você pode registrar reclamação na ANPD.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Quanto custa para exercer meus direitos?
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </div>
+            <div class="faq-answer">
+              <p>O exercício de direitos do titular é gratuito, conforme determina a LGPD. Apenas pedidos manifestamente infundados ou excessivos podem gerar custos.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DE CONFIRMAÇÃO -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+      </div>
+      <h3>Solicitação Enviada!</h3>
+      <p>Sua solicitação foi registrada com sucesso. O número do protocolo é: <strong id="protocolNumber">MPLGPD-2024-0001</strong></p>
+      <p>Você receberá uma confirmação por e-mail em breve. O prazo para análise é de até 15 dias úteis.</p>
+      <div class="modal-buttons">
+        <button class="btn btn-primary" onclick="closeModal()">OK</button>
+        <button class="btn btn-outline" onclick="printProtocol()">Imprimir Protocolo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ IGUAL AO SITE PRINCIPAL -->
+  <footer>
+    <div class="footer-top">
+      <!-- Seção da Logo -->
+      <div class="footer-logo-section">
+        <a href="index.html">
+          <img src="imagens/logo2.png" alt="Brasão de Miguel Pereira" class="footer-logo">
+        </a>
+        <div class="footer-slogan">
+          Miguel Pereira<br>
+          O terceiro melhor clima do mundo!
+        </div>
+        
+        <!-- Mapa de Localização -->
+        <div class="footer-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.4375344369454!2d-43.4728881242472!3d-22.453398979631937!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9968243ccae073%3A0x1110de89bcf36ef8!2sPrefeitura%20Municipal%20de%20Miguel%20Pereira!5e0!3m2!1spt-BR!2sbr!4v1643238472000!5m2!1spt-BR!2sbr" 
+                  allowfullscreen="" 
+                  loading="lazy" 
+                  referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-overlay"></div>
+        </div>
+      </div>
+      
+      <!-- Conteúdo do Rodapé -->
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>Prefeitura</h4>
+          <ul>
+            <li><a href="pmmp.html">Estrutura Organizacional</a></li>
+            <li><a href="https://transparencia.miguelpereira.rj.gov.br/">Portal da Transparência</a></li>
+            <li><a href="index.html">Mapa do Site</a></li>
+            <li><a href="https://transparencia.miguelpereira.rj.gov.br/?serv=113">Diário Oficial</a></li>
+            <li><a href="https://transparencia.miguelpereira.rj.gov.br/?serv=106">Licitações e Editais</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Cidadão</h4>
+          <ul>
+            <li><a href="cidadao.html">Serviços Online</a></li>
+            <li><a href="https://trb.pmmp.rj.gov.br/trb5/form.jsp?sys=TR2&action=openform&formID=8872">Consulta e Pagamento de IPTU</a></li>
+            <li><a href="ouvidoria.html">Ouvidoria</a></li>
+            <li><a href="https://transparencia.miguelpereira.rj.gov.br/?serv=685">Fale Conosco</a></li>
+            <li><a href="comunicados.html">Notícias e Comunicados</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Contato</h4>
+          <div class="contact-info">
+            <p>
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <strong>Endereço:</strong><br>
+              Rua Prefeito Manoel Guilherme Barbosa, 375<br>
+              Centro - Miguel Pereira/RJ
+            </p>
+            <p>
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>
+              <strong>E-mail:</strong><br>
+              ouvidoria@miguelpereira.rj.gov.br
+            </p>
+            <p>
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              <strong>Telefone:</strong><br>
+              (24) 2484-9600
+            </p>
+            <p>
+              <svg viewBox="0 0 24 24"><path d="M17.707 12.293a.999.999 0 0 0-1.414 0l-1.594 1.594c-.739-.22-2.118-.72-2.992-1.594s-1.374-2.253-1.594-2.992l1.594-1.594a.999.999 0 0 0 0-1.414l-4-4a.999.999 0 0 0-1.414 0L3.581 5.005c-.38.38-.594.902-.586 1.435.023 1.424.4 6.37 4.298 10.268s8.844 4.274 10.269 4.298h.028c.528 0 1.027-.208 1.405-.586l2.712-2.712a.999.999 0 0 0 0-1.414l-4-4.001z"/></svg>
+              <strong>WhatsApp:</strong><br>
+              (24) 99999-9999
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Redes Sociais -->
+    <div class="social-section">
+      <div class="social-title">Siga-nos nas redes sociais</div>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/prefeituramiguelpereira" class="social-icon" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.992 22 12z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.instagram.com/prefeiturademiguelpereira" class="social-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.326 3.608 1.301.975.975 1.239 2.242 1.301 3.608.058 1.266.069 1.646.069 4.85s-.012 3.584-.069 4.85c-.062 1.366-.326 2.633-1.301 3.608-.975.975-2.242 1.239-3.608 1.301-1.266.058-1.646.069-4.85.069s-3.584-.012-4.85-.069c-1.366-.062-2.633-.326-3.608-1.301-.975.975-1.239 2.242-1.301 3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.069-4.85c.062-1.366.326-2.633 1.301-3.608C4.838 2.489 6.105 2.225 7.471 2.163 8.737 2.105 9.117 2.093 12.321 2.093zM12 0C8.741 0 8.332.009 7.052.072 5.775.135 4.905.333 4.14.63c-.766.297-1.416.697-2.066 1.347S.927 3.374.63 4.14C.333 4.905.135 5.775.072 7.052.009 8.332 0 8.741 0 12s.009 3.668.072 4.948c.063 1.277.261 2.147.558 2.912.297.766.697 1.416 1.347 2.066s1.3 1.05 2.066 1.347c.765.297 1.635.495 2.912.558C8.332 24 8.741 24 12 24s3.668-.009 4.948-.072c1.277-.063 2.147-.261 2.912-.558.766-.297 1.416-.697 2.066-1.347s1.05-1.3 1.347-2.066c.297-.765.495-1.635.558-2.912C24 15.668 24 15.259 24 12s-.009-3.668-.072-4.948c-.063-1.277-.261-2.147-.558-2.912-.297-.766-.697-1.416-1.347-2.066S19.374.927 18.608.63C17.843.333 16.973.135 15.696.072 14.416.009 14.007 0 10.759 0h1.242z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.youtube.com/user/prefeituramiguelpereira" class="social-icon" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://twitter.com/prefeituramp" class="social-icon" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.213c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Informações LGPD e Copyright -->
+    <div class="lgpd-info">
+      <p>Este site está em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD - Lei nº 13.709/2018)</strong>.</p>
+      
+      <div class="copyright">
+        © <span id="current-year">2024</span> Prefeitura Municipal de Miguel Pereira - Todos os direitos reservados<br>
+        Desenvolvido pela Secretaria Municipal de Tecnologia da Informação
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // VARIÁVEIS GLOBAIS
+    let currentStep = 1;
+    const totalSteps = 3;
+    let uploadedFiles = [];
+
+    // FUNÇÕES DO FORMULÁRIO
+    function nextStep(step) {
+      // Valida o passo atual antes de avançar
+      if (!validateStep(currentStep)) {
+        return;
+      }
+      
+      // Esconde o passo atual
+      document.getElementById(`step${currentStep}`).style.display = 'none';
+      document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+      
+      // Mostra o próximo passo
+      currentStep = step;
+      document.getElementById(`step${currentStep}`).style.display = 'block';
+      document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+      
+      // Atualiza a barra de status
+      updateStatusBar();
+      
+      // Rola para o topo do formulário
+      document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function prevStep() {
+      // Esconde o passo atual
+      document.getElementById(`step${currentStep}`).style.display = 'none';
+      document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+      
+      // Volta para o passo anterior
+      currentStep--;
+      document.getElementById(`step${currentStep}`).style.display = 'block';
+      document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+      
+      // Atualiza a barra de status
+      updateStatusBar();
+    }
+
+    function validateStep(step) {
+      const stepElement = document.getElementById(`step${step}`);
+      const inputs = stepElement.querySelectorAll('input[required], select[required], textarea[required]');
+      let isValid = true;
+      
+      inputs.forEach(input => {
+        if (!input.value.trim()) {
+          input.style.borderColor = '#D32F2F';
+          isValid = false;
+          
+          // Adiciona mensagem de erro
+          if (!input.nextElementSibling || !input.nextElementSibling.classList.contains('error-message')) {
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'error-message';
+            errorMsg.style.color = '#D32F2F';
+            errorMsg.style.fontSize = '0.85rem';
+            errorMsg.style.marginTop = '0.25rem';
+            errorMsg.textContent = 'Este campo é obrigatório';
+            input.parentNode.appendChild(errorMsg);
+          }
+        } else {
+          input.style.borderColor = '#ddd';
+          
+          // Remove mensagem de erro se existir
+          const errorMsg = input.nextElementSibling;
+          if (errorMsg && errorMsg.classList.contains('error-message')) {
+            errorMsg.remove();
+          }
+          
+          // Validações específicas
+          if (input.id === 'email' && !isValidEmail(input.value)) {
+            input.style.borderColor = '#D32F2F';
+            isValid = false;
+            
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'error-message';
+            errorMsg.style.color = '#D32F2F';
+            errorMsg.style.fontSize = '0.85rem';
+            errorMsg.style.marginTop = '0.25rem';
+            errorMsg.textContent = 'Digite um e-mail válido';
+            input.parentNode.appendChild(errorMsg);
+          }
+          
+          if (input.id === 'cpf' && !isValidCPF(input.value)) {
+            input.style.borderColor = '#D32F2F';
+            isValid = false;
+            
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'error-message';
+            errorMsg.style.color = '#D32F2F';
+            errorMsg.style.fontSize = '0.85rem';
+            errorMsg.style.marginTop = '0.25rem';
+            errorMsg.textContent = 'Digite um CPF válido';
+            input.parentNode.appendChild(errorMsg);
+          }
+        }
+      });
+      
+      return isValid;
+    }
+
+    function isValidEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function isValidCPF(cpf) {
+      // Remove caracteres não numéricos
+      cpf = cpf.replace(/[^\d]/g, '');
+      
+      // Verifica se tem 11 dígitos
+      if (cpf.length !== 11) return false;
+      
+      // Verifica se todos os dígitos são iguais
+      if (/^(\d)\1+$/.test(cpf)) return false;
+      
+      // Validação básica - em produção, use uma validação completa
+      return cpf.length === 11;
+    }
+
+    function updateStatusBar() {
+      const steps = document.querySelectorAll('.status-step');
+      steps.forEach((step, index) => {
+        const stepNumber = parseInt(step.dataset.step);
+        step.classList.remove('active', 'completed');
+        
+        if (stepNumber < currentStep) {
+          step.classList.add('completed');
+        } else if (stepNumber === currentStep) {
+          step.classList.add('active');
+        }
+      });
+    }
+
+    // MANIPULAÇÃO DE ARQUIVOS
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+      const files = Array.from(e.target.files);
+      const fileList = document.getElementById('fileList');
+      
+      files.forEach(file => {
+        if (file.size > 10 * 1024 * 1024) { // 10MB
+          alert(`O arquivo ${file.name} excede o limite de 10MB`);
+          return;
+        }
+        
+        uploadedFiles.push(file);
+        
+        const fileItem = document.createElement('div');
+        fileItem.className = 'file-item';
+        fileItem.innerHTML = `
+          <span>${file.name} (${formatFileSize(file.size)})</span>
+          <button type="button" onclick="removeFile('${file.name}')">Remover</button>
+        `;
+        fileList.appendChild(fileItem);
+      });
+      
+      // Limpa o input para permitir novos uploads
+      e.target.value = '';
+    });
+
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function removeFile(fileName) {
+      uploadedFiles = uploadedFiles.filter(file => file.name !== fileName);
+      renderFileList();
+    }
+
+    function renderFileList() {
+      const fileList = document.getElementById('fileList');
+      fileList.innerHTML = '';
+      
+      uploadedFiles.forEach(file => {
+        const fileItem = document.createElement('div');
+        fileItem.className = 'file-item';
+        fileItem.innerHTML = `
+          <span>${file.name} (${formatFileSize(file.size)})</span>
+          <button type="button" onclick="removeFile('${file.name}')">Remover</button>
+        `;
+        fileList.appendChild(fileItem);
+      });
+    }
+
+    // ENVIO DO FORMULÁRIO
+    function submitForm() {
+      if (!validateStep(currentStep)) {
+        alert('Por favor, preencha todos os campos obrigatórios antes de enviar.');
+        return;
+      }
+      
+      if (!document.getElementById('consent').checked) {
+        alert('Você precisa concordar com os termos para enviar a solicitação.');
+        return;
+      }
+      
+      // Simula envio do formulário
+      const formData = new FormData(document.getElementById('lgpdForm'));
+      
+      // Adiciona arquivos ao FormData
+      uploadedFiles.forEach(file => {
+        formData.append('files', file);
+      });
+      
+      // Gera número de protocolo
+      const protocol = 'MPLGPD-' + new Date().getFullYear() + '-' + 
+        String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+      
+      document.getElementById('protocolNumber').textContent = protocol;
+      
+      // Mostra modal de sucesso
+      document.getElementById('successModal').classList.add('show');
+      
+      // Aqui você normalmente faria uma requisição AJAX para o servidor
+      console.log('Formulário enviado:', Object.fromEntries(formData));
+    }
+
+    // MODAL
+    function closeModal() {
+      document.getElementById('successModal').classList.remove('show');
+      // Reseta o formulário
+      document.getElementById('lgpdForm').reset();
+      uploadedFiles = [];
+      renderFileList();
+      
+      // Volta para o primeiro passo
+      document.getElementById(`step${currentStep}`).style.display = 'none';
+      currentStep = 1;
+      document.getElementById('step1').style.display = 'block';
+      updateStatusBar();
+    }
+
+    function printProtocol() {
+      const protocol = document.getElementById('protocolNumber').textContent;
+      const printContent = `
+        <html>
+          <head>
+            <title>Protocolo LGPD - Prefeitura de Miguel Pereira</title>
+            <style>
+              body { font-family: Arial, sans-serif; padding: 20px; }
+              .header { text-align: center; margin-bottom: 30px; }
+              .protocol { font-size: 24px; font-weight: bold; color: #003366; margin: 20px 0; }
+              .info { margin: 15px 0; }
+              .footer { margin-top: 50px; font-size: 12px; color: #666; }
+            </style>
+          </head>
+          <body>
+            <div class="header">
+              <h1>Prefeitura Municipal de Miguel Pereira</h1>
+              <h2>Protocolo de Solicitação LGPD</h2>
+            </div>
+            <div class="protocol">Número do Protocolo: ${protocol}</div>
+            <div class="info"><strong>Data:</strong> ${new Date().toLocaleDateString('pt-BR')}</div>
+            <div class="info"><strong>Hora:</strong> ${new Date().toLocaleTimeString('pt-BR')}</div>
+            <div class="info"><strong>Situação:</strong> Em análise</div>
+            <div class="info"><strong>Prazo de Resposta:</strong> 15 dias úteis</div>
+            <div class="footer">
+              <p>Guarde este número para acompanhar sua solicitação.</p>
+              <p>Para mais informações, entre em contato com o DPO: tecnologia@miguelpereira.rj.gov.br</p>
+            </div>
+          </body>
+        </html>
+      `;
+      
+      const printWindow = window.open('', '_blank');
+      printWindow.document.write(printContent);
+      printWindow.document.close();
+      printWindow.print();
+    }
+
+    // FUNÇÕES AUXILIARES
+    function copyToClipboard(elementId) {
+      const element = document.getElementById(elementId);
+      const text = element.textContent || element.innerText;
+      
+      navigator.clipboard.writeText(text)
+        .then(() => {
+          const btn = event.target;
+          const originalText = btn.textContent;
+          btn.textContent = 'Copiado!';
+          btn.style.color = '#2E7D32';
+          
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.color = '#FF6600';
+          }, 2000);
+        })
+        .catch(err => {
+          console.error('Erro ao copiar:', err);
+          alert('Não foi possível copiar o texto. Tente manualmente.');
+        });
+    }
+
+    function toggleFaq(element) {
+      const answer = element.nextElementSibling;
+      const icon = element.querySelector('svg');
+      
+      if (answer.classList.contains('open')) {
+        answer.classList.remove('open');
+        icon.innerHTML = '<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>';
+      } else {
+        // Fecha outras FAQs
+        document.querySelectorAll('.faq-answer.open').forEach(openAnswer => {
+          openAnswer.classList.remove('open');
+          openAnswer.previousElementSibling.querySelector('svg').innerHTML = 
+            '<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>';
+        });
+        
+        answer.classList.add('open');
+        icon.innerHTML = '<path d="M19 13H5v-2h14v2z"/>';
+      }
+    }
+
+    // MÁSCARAS PARA OS CAMPOS
+    document.getElementById('cpf').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      
+      if (value.length > 11) value = value.slice(0, 11);
+      
+      if (value.length > 9) {
+        value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+      } else if (value.length > 6) {
+        value = value.replace(/(\d{3})(\d{3})(\d{3})/, '$1.$2.$3');
+      } else if (value.length > 3) {
+        value = value.replace(/(\d{3})(\d{3})/, '$1.$2');
+      }
+      
+      e.target.value = value;
+    });
+
+    document.getElementById('phone').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      
+      if (value.length > 11) value = value.slice(0, 11);
+      
+      if (value.length > 10) {
+        value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+      } else if (value.length > 6) {
+        value = value.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+      } else if (value.length > 2) {
+        value = value.replace(/(\d{2})(\d{4})/, '($1) $2');
+      } else if (value.length > 0) {
+        value = value.replace(/(\d{2})/, '($1)');
+      }
+      
+      e.target.value = value;
+    });
+
+    // INICIALIZAÇÃO
+    document.addEventListener('DOMContentLoaded', function() {
+      // Atualiza o ano no copyright
+      const yearElement = document.getElementById('current-year');
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+      
+      // Atualiza o ano no copyright do rodapé também
+      const copyrightText = document.querySelector('.copyright');
+      if (copyrightText) {
+        copyrightText.innerHTML = copyrightText.innerHTML.replace('2024', new Date().getFullYear());
+      }
+      
+      // Inicializa a barra de status
+      updateStatusBar();
+      
+      // Adiciona validação em tempo real
+      const requiredInputs = document.querySelectorAll('input[required], textarea[required]');
+      requiredInputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          if (!this.value.trim()) {
+            this.style.borderColor = '#D32F2F';
+          } else {
+            this.style.borderColor = '#ddd';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

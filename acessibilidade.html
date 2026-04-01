@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Políticas de Acessibilidade Digital - Prefeitura Municipal de Miguel Pereira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-dark: #001f3f;
+      --primary-light: #004080;
+      --primary-lighter: #0055a5;
+      --accent-start: #FF6600;
+      --accent-end: #FF8C00;
+      --accent-light: #ff9900;
+      --light: #ffffff;
+      --light-gray: #f8f9fa;
+      --gray: #555;
+      --dark: #222;
+      --gradient-primary: linear-gradient(135deg, #001f3f 0%, #002b5c 30%, #003366 50%, #004080 70%, #001f3f 100%);
+      --gradient-accent: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-central {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-img {
+      height: 100px;
+      width: auto;
+      max-width: 100%;
+      filter: drop-shadow(0 4px 12px rgba(255,102,0,0.4));
+      border-radius: 8px;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: #d0e8ff;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+      opacity: 0.92;
+    }
+
+    /* HEADER UTILS */
+    .header-utils {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .utils-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .utils-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .utils-item a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .utils-item a:hover {
+      color: var(--accent-start);
+    }
+
+    .utils-logo {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .utils-item:hover .utils-logo {
+      transform: scale(1.1);
+    }
+
+    .utils-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(1.1);
+      transition: all 0.3s ease;
+    }
+
+    .utils-item:hover .utils-logo img {
+      filter: brightness(1.3);
+    }
+
+    .utils-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .utils-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .utils-desc {
+      font-size: 0.7rem;
+      opacity: 0.9;
+      text-align: left;
+      margin-top: 0.1rem;
+    }
+
+    /* NAVEGAÇÃO */
+    nav {
+      background: #f5f7fa;
+      padding: 0.8rem 5%;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 0;
+      align-items: center;
+    }
+
+    nav li {
+      position: relative;
+    }
+
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.4rem 0.6rem;
+      transition: all 0.3s ease;
+      position: relative;
+      display: block;
+    }
+
+    nav a:hover { 
+      color: var(--accent-start); 
+    }
+
+    .nav-webmail {
+      background: var(--gradient-accent);
+      color: white !important;
+      border-radius: 20px;
+      padding: 0.5rem 1.2rem !important;
+      margin-left: 1rem;
+      font-weight: 700 !important;
+      border: 1px solid white;
+    }
+
+    .nav-webmail:hover {
+      background: linear-gradient(135deg, #ff7f00, #ff9900) !important;
+      transform: translateY(-2px) !important;
+      color: white !important;
+    }
+
+    /* BANNER SIMPLES */
+    .page-banner {
+      background: var(--primary);
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 2rem 5%;
+      position: relative;
+    }
+
+    .page-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+    }
+
+    .page-banner-content {
+      max-width: 800px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .page-banner h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .page-banner p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    .main-content {
+      padding: 3rem 5%;
+      background: white;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent-start);
+    }
+
+    .section-card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .section-content {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .section-content p {
+      margin-bottom: 1.2rem;
+    }
+
+    .section-content ul, .section-content ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* DESTAQUES */
+    .highlight-box {
+      background: #f8f9fa;
+      border-left: 3px solid var(--primary);
+      padding: 1.5rem;
+      border-radius: 6px;
+      margin: 1.5rem 0;
+    }
+
+    .highlight-box strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* TABELAS SIMPLES */
+    .simple-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    .simple-table th {
+      background: var(--primary);
+      color: white;
+      padding: 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .simple-table td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .simple-table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 3rem 5% 2rem;
+      position: relative;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+      z-index: 1;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      align-items: start;
+    }
+
+    .footer-logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      width: 140px;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    }
+
+    .footer-slogan {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      text-align: center;
+      color: #d0e8ff;
+      line-height: 1.4;
+      max-width: 200px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .footer-column h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: white;
+      font-weight: 700;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-column a {
+      color: #e0e0e0;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .footer-column a:hover {
+      color: var(--accent-start);
+    }
+
+    .footer-column .contact-info {
+      color: #e0e0e0;
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .social-section {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin: 1rem 0;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: var(--accent-start);
+      transform: translateY(-2px);
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: #a0c8ff;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 1100px) {
+      .header-utils {
+        gap: 1.5rem;
+      }
+      
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .footer-logo-section {
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        padding-bottom: 2rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-banner h1 {
+        font-size: 2rem;
+      }
+
+      .page-banner p {
+        font-size: 1rem;
+      }
+
+      .section-card {
+        padding: 1.5rem;
+      }
+
+      .section-card h2 {
+        font-size: 1.5rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+      
+      .nav-webmail {
+        margin-left: 0;
+        margin-top: 0.5rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-column {
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        padding-bottom: 1.5rem;
+      }
+
+      .footer-column:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-banner {
+        height: 200px;
+      }
+
+      .page-banner h1 {
+        font-size: 1.8rem;
+      }
+
+      .header-utils {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: center;
+      }
+      
+      .utils-item {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .section-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-central">
+      <a href="index.html" class="logo-link">
+
+      <img src="imagens/logo2.png" alt="Brasão / Logo do Município de Miguel Pereira" class="logo-img">
+    </div>
+
+    <div class="header-utils">
+      <div class="utils-item">
+        <a href="informacao.html">
+          <div class="utils-logo">
+            <img src="imagens/acesso.png" alt="Logo Acesso à Informação">
+          </div>
+          <div class="utils-text">
+            <span class="utils-title">Acesso à Informação</span>
+            <span class="utils-desc">Transparência pública</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="utils-item">
+        <a href="lgpd.html">
+          <div class="utils-logo">
+            <img src="imagens/cadeado.png" alt="Logo LGPD">
+          </div>
+          <div class="utils-text">
+            <span class="utils-title">LGPD</span>
+            <span class="utils-desc">Proteção de dados</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="utils-item">
+        <a href="https://transparencia.miguelpereira.rj.gov.br/">
+          <div class="utils-logo">
+            <img src="imagens/transp.png" alt="Logo Transparência">
+          </div>
+          <div class="utils-text">
+            <span class="utils-title">Portal da Transparência</span>
+            <span class="utils-desc">Dados abertos</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="utils-item">
+        <a href="acessibilidade.html">
+          <div class="utils-logo">
+            <img src="imagens/acessibilidade-icon.png" alt="Logo Acessibilidade">
+          </div>
+          <div class="utils-text">
+            <span class="utils-title">Acessibilidade</span>
+            <span class="utils-desc">Digital inclusiva</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="privacidade.html">Política de Privacidade</a></li>
+      <li><a href="acessibilidade.html" aria-current="page">Acessibilidade Digital</a></li>
+      <li>
+        <a href="https://webmail.miguelpereira.rj.gov.br/" class="nav-webmail">
+          WebMail
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="page-banner">
+    <div class="page-banner-content">
+      <h1>Acessibilidade Digital</h1>
+      <p>Garantindo o acesso igualitário a todos os cidadãos</p>
+    </div>
+  </section>
+
+  <main class="main-content">
+    
+    <div class="section-card">
+      <h2>Política de Acessibilidade Digital</h2>
+      <div class="section-content">
+        <p><strong>Última atualização:</strong> Janeiro de 2026</p>
+        <p>A Prefeitura Municipal de Miguel Pereira está comprometida com a inclusão digital e a garantia do acesso igualitário a todas as pessoas, independentemente de suas habilidades físicas, sensoriais ou cognitivas.</p>
+        
+        <div class="highlight-box">
+          <p><strong>Nosso compromisso:</strong> Garantir que todos os cidadãos possam acessar, compreender e utilizar nossos serviços digitais de forma autônoma e segura.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Padrões e Normas</h2>
+      <div class="section-content">
+        <p>Nossos sistemas seguem os principais padrões de acessibilidade:</p>
+        
+        <table class="simple-table">
+          <thead>
+            <tr>
+              <th>Padrão</th>
+              <th>Descrição</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>WCAG 2.1</strong></td>
+              <td>Diretrizes de Acessibilidade para Conteúdo Web</td>
+              <td>Nível AA</td>
+            </tr>
+            <tr>
+              <td><strong>e-MAG 3.1</strong></td>
+              <td>Modelo de Acessibilidade em Governo Eletrônico</td>
+              <td>Conforme</td>
+            </tr>
+            <tr>
+              <td><strong>Lei Brasileira de Inclusão</strong></td>
+              <td>Lei nº 13.146/2015</td>
+              <td>Implementado</td>
+            </tr>
+            <tr>
+              <td><strong>Decreto 10.177/2020</strong></td>
+              <td>Acessibilidade na Administração Pública</td>
+              <td>Em conformidade</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Princípios de Acessibilidade</h2>
+      <div class="section-content">
+        <p>Baseamos nossa política nos quatro princípios fundamentais:</p>
+        
+        <ul>
+          <li><strong>Perceptível:</strong> A informação deve ser apresentada de formas que possam ser percebidas por todos</li>
+          <li><strong>Operável:</strong> Interface e navegação devem ser operáveis por todos os usuários</li>
+          <li><strong>Compreensível:</strong> Informação e operação devem ser compreensíveis</li>
+          <li><strong>Robusto:</strong> Conteúdo deve ser compatível com diversas tecnologias</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Recursos Implementados</h2>
+      <div class="section-content">
+        <p>Para garantir a acessibilidade, implementamos:</p>
+        
+        <h3>Navegação por Teclado</h3>
+        <ul>
+          <li>Navegação completa usando tecla Tab</li>
+          <li>Atalhos de teclado para seções principais</li>
+          <li>Foco visível em elementos interativos</li>
+        </ul>
+
+        <h3>Conteúdo Acessível</h3>
+        <ul>
+          <li>Texto alternativo para todas as imagens</li>
+          <li>Hierarquia clara de cabeçalhos (H1-H6)</li>
+          <li>Contraste adequado de cores</li>
+          <li>Legendas para vídeos e áudios</li>
+        </ul>
+
+        <h3>Formulários Acessíveis</h3>
+        <ul>
+          <li>Labels associados a todos os campos</li>
+          <li>Mensagens de erro claras e específicas</li>
+          <li>Validação em tempo real</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Tecnologias Assistivas Compatíveis</h2>
+      <div class="section-content">
+        <p>Nossos sistemas são testados com as principais tecnologias assistivas:</p>
+        
+        <table class="simple-table">
+          <thead>
+            <tr>
+              <th>Tecnologia</th>
+              <th>Tipo</th>
+              <th>Compatibilidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NVDA</td>
+              <td>Leitor de tela</td>
+              <td>Completa</td>
+            </tr>
+            <tr>
+              <td>JAWS</td>
+              <td>Leitor de tela</td>
+              <td>Completa</td>
+            </tr>
+            <tr>
+              <td>VoiceOver</td>
+              <td>Leitor de tela</td>
+              <td>Completa</td>
+            </tr>
+            <tr>
+              <td>ZoomText</td>
+              <td>Ampliador de tela</td>
+              <td>Completa</td>
+            </tr>
+            <tr>
+              <td>Dragon NaturallySpeaking</td>
+              <td>Reconhecimento de voz</td>
+              <td>Compatível</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Atalhos de Teclado</h2>
+      <div class="section-content">
+        <p>Use estas teclas para navegação rápida em nosso site:</p>
+        
+        <table class="simple-table">
+          <thead>
+            <tr>
+              <th>Tecla</th>
+              <th>Função</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd>1</kbd></td>
+              <td>Conteúdo principal</td>
+              <td>Ir para o conteúdo da página</td>
+            </tr>
+            <tr>
+              <td><kbd>2</kbd></td>
+              <td>Menu de navegação</td>
+              <td>Ir para o menu principal</td>
+            </tr>
+            <tr>
+              <td><kbd>3</kbd></td>
+              <td>Campo de busca</td>
+              <td>Ir para a busca do site</td>
+            </tr>
+            <tr>
+              <td><kbd>4</kbd></td>
+              <td>Rodapé</td>
+              <td>Ir para o rodapé da página</td>
+            </tr>
+            <tr>
+              <td><kbd>0</kbd></td>
+              <td>Acessibilidade</td>
+              <td>Esta página de acessibilidade</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div class="highlight-box">
+          <p><strong>Dica:</strong> Em Windows, use <kbd>Alt</kbd> + número. Em Mac, use <kbd>Ctrl</kbd> + <kbd>Option</kbd> + número.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Como Reportar Problemas</h2>
+      <div class="section-content">
+        <p>Encontrou alguma barreira de acessibilidade? Entre em contato conosco:</p>
+        
+        <ul>
+          <li><strong>E-mail:</strong> acessibilidade@miguelpereira.rj.gov.br</li>
+          <li><strong>Telefone:</strong> (24) 2484-XXXX</li>
+          <li><strong>Horário:</strong> Segunda a sexta, 8h às 17h</li>
+          <li><strong>Formulário online:</strong> Disponível na Ouvidoria</li>
+        </ul>
+        
+        <div class="highlight-box">
+          <p><strong>Compromisso:</strong> Responderemos em até 5 dias úteis e corrigiremos barreiras identificadas em até 30 dias.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Plano de Melhorias</h2>
+      <div class="section-content">
+        <p>A acessibilidade é um processo contínuo. Nosso plano inclui:</p>
+        
+        <h3>2026</h3>
+        <ul>
+          <li>WCAG 2.1 Nível AA em todos os sites principais</li>
+          <li>Treinamento de toda a equipe de desenvolvimento</li>
+          <li>Testes regulares com usuários reais</li>
+        </ul>
+
+        <h3>2027</h3>
+        <ul>
+          <li>Implementação de WCAG 2.2</li>
+          <li>Sistemas mais antigos atualizados</li>
+          <li>Auditorias externas regulares</li>
+        </ul>
+
+        <h3>Contínuo</h3>
+        <ul>
+          <li>Monitoramento diário de novos conteúdos</li>
+          <li>Capacitação constante da equipe</li>
+          <li>Atualização conforme novas tecnologias</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-logo-section">
+        <a href="index.html">
+          <img src="imagens/logo2.png" alt="Brasão de Miguel Pereira" class="footer-logo">
+        </a>
+        <div class="footer-slogan">
+          Miguel Pereira<br>
+          O terceiro melhor clima do mundo!
+        </div>
+      </div>
+      
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>Prefeitura</h4>
+          <ul>
+            <li><a href="pmmp.html">Estrutura Organizacional</a></li>
+            <li><a href="https://transparencia.miguelpereira.rj.gov.br/">Portal da Transparência</a></li>
+            <li><a href="index.html">Mapa do Site</a></li>
+            <li><a href="https://transparencia.miguelpereira.rj.gov.br/?serv=113">Diário Oficial</a></li>
+            <li><a href="https://transparencia.miguelpereira.rj.gov.br/?serv=106">Licitações e Editais</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Cidadão</h4>
+          <ul>
+            <li><a href="cidadao.html">Serviços Online</a></li>
+            <li><a href="https://trb.pmmp.rj.gov.br/trb5/form.jsp?sys=TR2&action=openform&formID=8872">Consulta e Pagamento de IPTU</a></li>
+            <li><a href="acessibilidade.html">Acessibilidade Digital</a></li>
+            <li><a href="ouvidoria.html">Ouvidoria</a></li>
+            <li><a href="comunicados.html">Notícias e Comunicados</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Contato</h4>
+          <div class="contact-info">
+            <p>
+              <strong>Endereço:</strong><br>
+              Rua Prefeito Manoel Guilherme Barbosa, 375<br>
+              Centro - Miguel Pereira/RJ
+            </p>
+            <p>
+              <strong>Telefone:</strong> (24) 2484-XXXX
+            </p>
+            <p>
+              <strong>E-mail:</strong> contato@miguelpereira.rj.gov.br
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="social-section">
+      <div class="social-icons">
+        <a href="https://www.facebook.com/prefeituramiguelpereira" class="social-icon" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.992 22 12z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.instagram.com/prefeiturademiguelpereira" class="social-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.326 3.608 1.301.975.975 1.239 2.242 1.301 3.608.058 1.266.069 1.646.069 4.85s-.012 3.584-.069 4.85c-.062 1.366-.326 2.633-1.301 3.608-.975.975-2.242 1.239-3.608 1.301-1.266.058-1.646.069-4.85.069s-3.584-.012-4.85-.069c-1.366-.062-2.633-.326-3.608-1.301-.975.975-1.239 2.242-1.301 3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.069-4.85c.062-1.366.326-2.633 1.301-3.608C4.838 2.489 6.105 2.225 7.471 2.163 8.737 2.105 9.117 2.093 12.321 2.093zM12 0C8.741 0 8.332.009 7.052.072 5.775.135 4.905.333 4.14.63c-.766.297-1.416.697-2.066 1.347S.927 3.374.63 4.14C.333 4.905.135 5.775.072 7.052.009 8.332 0 8.741 0 12s.009 3.668.072 4.948c.063 1.277.261 2.147.558 2.912.297.766.697 1.416 1.347 2.066s1.3 1.05 2.066 1.347c.765.297 1.635.495 2.912.558C8.332 24 8.741 24 12 24s3.668-.009 4.948-.072c1.277-.063 2.147-.261 2.912-.558.766-.297 1.416-.697 2.066-1.347s1.05-1.3 1.347-2.066c.297-.765.495-1.635.558-2.912C24 15.668 24 15.259 24 12s-.009-3.668-.072-4.948c-.063-1.277-.261-2.147-.558-2.912-.297-.766-.697-1.416-1.347-2.066S19.374.927 18.608.63C17.843.333 16.973.135 15.696.072 14.416.009 14.007 0 10.759 0h1.242z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.youtube.com/user/prefeituramiguelpereira" class="social-icon" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://twitter.com/prefeituramp" class="social-icon" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.213c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      © 2026 Prefeitura Municipal de Miguel Pereira - Todos os direitos reservados<br>
+      Desenvolvido pela Secretaria Municipal de Tecnologia da Informação<br>
+      Conformidade com WCAG 2.1 Nível AA
+    </div>
+  </footer>
+
+  <script>
+    // ROLAGEM SUAVE PARA ÂNCORAS
+    document.addEventListener('DOMContentLoaded', function() {
+      // Atualizar ano no copyright
+      const copyrightElement = document.querySelector('.copyright');
+      if (copyrightElement) {
+        const currentYear = new Date().getFullYear();
+        copyrightElement.innerHTML = copyrightElement.innerHTML.replace('2026', currentYear);
+      }
+      
+      // Adicionar foco visível para navegação por teclado
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Tab') {
+          document.body.classList.add('keyboard-navigation');
+        }
+      });
+
+      document.addEventListener('click', function() {
+        document.body.classList.remove('keyboard-navigation');
+      });
+
+      // Estilo para foco visível
+      const style = document.createElement('style');
+      style.textContent = `
+        .keyboard-navigation a:focus,
+        .keyboard-navigation button:focus,
+        .keyboard-navigation input:focus {
+          outline: 3px solid var(--accent-start) !important;
+          outline-offset: 2px !important;
+        }
+      `;
+      document.head.appendChild(style);
+    });
+  </script>
+
+</body>
+</html>
